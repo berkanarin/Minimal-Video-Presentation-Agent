@@ -1,6 +1,6 @@
 {
   "name": "minimal-video-presentation-agent",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -10,7 +10,7 @@
   "packageManager": "pnpm@10.11.0",
   "scripts": {
     "lint": "node scripts/check.mjs",
-    "typecheck": "tsc --noEmit --allowJs --checkJs --target es2022 --module nodenext --moduleResolution nodenext lib/data.mjs",
+    "typecheck": "tsc --noEmit --allowJs --checkJs --target es2022 --module nodenext --moduleResolution nodenext lib/data.mjs lib/counters.mjs examples/ai-scale/model.js examples/ai-scale/motion.js examples/ai-scale/timeline.js",
     "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build.mjs",
     "preview": "node ft.mjs preview examples/presentation",
@@ -24,7 +24,13 @@
     "stills:directed": "node ft.mjs stills examples/second-life-directed 1.5s,6s,11s,17s,23s,29s --sub 1",
     "sound:directed": "node examples/second-life-directed/audio.mjs",
     "render:directed": "node ft.mjs render examples/second-life-directed",
-    "review:directed": "node scripts/review-directed.mjs"
+    "review:directed": "node scripts/review-directed.mjs",
+    "build:ai": "node scripts/build-ai.mjs",
+    "sound:ai": "node examples/ai-scale/audio.mjs",
+    "review:ai": "node scripts/review-ai.mjs",
+    "preview:ai": "node ft.mjs preview examples/ai-scale --port 5186",
+    "stills:ai": "node ft.mjs stills examples/ai-scale 2s,6s,11.8s,15.8s,18.8s,23s,30s --sub 1",
+    "render:ai": "node ft.mjs render examples/ai-scale --sub 4 --crf 16 --out ai-scale.mp4"
   },
   "dependencies": {
     "puppeteer-core": "24.0.0"

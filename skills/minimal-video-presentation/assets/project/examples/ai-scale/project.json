@@ -1,0 +1,21 @@
+{
+  "name": "ai-scale",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "duration": 33,
+  "subframes": 4,
+  "shutter": 0.25,
+  "scene": "scene.js",
+  "audio": "audio.wav",
+  "fonts": {
+    "css": [
+      "../presentation/fonts/fonts.css"
+    ],
+    "preload": [
+      "400 48px Geist",
+      "700 96px Geist",
+      "800 192px Geist"
+    ]
+  }
+}

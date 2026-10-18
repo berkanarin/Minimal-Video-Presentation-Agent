@@ -1,0 +1,673 @@
+{
+  "frames": 34,
+  "seekChecks": 12,
+  "consoleErrors": [],
+  "records": [
+    {
+      "time": 0,
+      "act": "question",
+      "counters": [],
+      "completeText": [
+        "BÜYÜK",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 0.5,
+      "act": "question",
+      "counters": [],
+      "completeText": [
+        "BÜYÜK",
+        "olmak",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 1.4,
+      "act": "question",
+      "counters": [],
+      "completeText": [
+        "BÜYÜK",
+        "olmak",
+        "şart mı?",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 2.5,
+      "act": "question",
+      "counters": [],
+      "completeText": [
+        "BÜYÜK",
+        "olmak",
+        "şart mı?",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 3.4,
+      "act": "question",
+      "counters": [],
+      "completeText": [
+        "BÜYÜK",
+        "olmak",
+        "şart mı?",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 3.8,
+      "act": "question",
+      "counters": [],
+      "completeText": [
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 4,
+      "act": "mass",
+      "counters": [
+        {
+          "id": "parameters-before",
+          "value": 0,
+          "final": 540,
+          "settled": false
+        }
+      ],
+      "completeText": [
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 4.4,
+      "act": "mass",
+      "counters": [
+        {
+          "id": "parameters-before",
+          "value": 43,
+          "final": 540,
+          "settled": false
+        }
+      ],
+      "completeText": [
+        "counter:parameters-before",
+        "PaLM / 2022",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 5.4,
+      "act": "mass",
+      "counters": [
+        {
+          "id": "parameters-before",
+          "value": 531,
+          "final": 540,
+          "settled": false
+        }
+      ],
+      "completeText": [
+        "counter:parameters-before",
+        "milyar parametre",
+        "PaLM / 2022",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 6.5,
+      "act": "mass",
+      "counters": [
+        {
+          "id": "parameters-before",
+          "value": 540,
+          "final": 540,
+          "settled": true
+        }
+      ],
+      "completeText": [
+        "counter:parameters-before",
+        "milyar parametre",
+        "PaLM / 2022",
+        "Model boyutunun şematik nokta dokusu",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 8.3,
+      "act": "mass",
+      "counters": [
+        {
+          "id": "parameters-before",
+          "value": 540,
+          "final": 540,
+          "settled": true
+        }
+      ],
+      "completeText": [
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 8.8,
+      "act": "mass",
+      "counters": [],
+      "completeText": [
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 9,
+      "act": "threshold",
+      "counters": [
+        {
+          "id": "benchmark",
+          "value": 0,
+          "final": 60,
+          "settled": false
+        }
+      ],
+      "completeText": [
+        "Eşik sabit.",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 9.6,
+      "act": "threshold",
+      "counters": [
+        {
+          "id": "benchmark",
+          "value": 35,
+          "final": 60,
+          "settled": false
+        }
+      ],
+      "completeText": [
+        "Eşik sabit.",
+        "Model boyutu değişiyor.",
+        "counter:benchmark",
+        "%",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 10.8,
+      "act": "threshold",
+      "counters": [
+        {
+          "id": "benchmark",
+          "value": 60,
+          "final": 60,
+          "settled": true
+        }
+      ],
+      "completeText": [
+        "Eşik sabit.",
+        "Model boyutu değişiyor.",
+        "counter:benchmark",
+        "%",
+        "MMLU",
+        "PaLM",
+        "2022",
+        "> %60",
+        "Phi-3-mini",
+        "2024",
+        "> %60",
+        "İki model de MMLU’da belirtilen eşiği aşar.",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 12,
+      "act": "threshold",
+      "counters": [
+        {
+          "id": "benchmark",
+          "value": 60,
+          "final": 60,
+          "settled": true
+        }
+      ],
+      "completeText": [
+        "Eşik sabit.",
+        "Model boyutu değişiyor.",
+        "counter:benchmark",
+        "%",
+        "MMLU",
+        "PaLM",
+        "2022",
+        "> %60",
+        "Phi-3-mini",
+        "2024",
+        "> %60",
+        "İki model de MMLU’da belirtilen eşiği aşar.",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 13.6,
+      "act": "threshold",
+      "counters": [
+        {
+          "id": "benchmark",
+          "value": 60,
+          "final": 60,
+          "settled": true
+        }
+      ],
+      "completeText": [
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 14,
+      "act": "compression",
+      "counters": [
+        {
+          "id": "parameters-after",
+          "value": 540,
+          "final": 3.8,
+          "settled": false
+        }
+      ],
+      "completeText": [
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 14.4,
+      "act": "compression",
+      "counters": [
+        {
+          "id": "parameters-after",
+          "value": 540,
+          "final": 3.8,
+          "settled": false
+        }
+      ],
+      "completeText": [
+        "counter:parameters-after",
+        "MODEL BOYUTU",
+        "D",
+        "A",
+        "H",
+        "A",
+        "A",
+        "Z",
+        ".",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 15.3,
+      "act": "compression",
+      "counters": [
+        {
+          "id": "parameters-after",
+          "value": 210.9,
+          "final": 3.8,
+          "settled": false
+        }
+      ],
+      "completeText": [
+        "counter:parameters-after",
+        "MODEL BOYUTU",
+        "milyar parametre",
+        "D",
+        "A",
+        "H",
+        "A",
+        "A",
+        "Z",
+        ".",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 16.6,
+      "act": "compression",
+      "counters": [
+        {
+          "id": "parameters-after",
+          "value": 8.6,
+          "final": 3.8,
+          "settled": false
+        }
+      ],
+      "completeText": [
+        "counter:parameters-after",
+        "MODEL BOYUTU",
+        "milyar parametre",
+        "D",
+        "A",
+        "H",
+        "A",
+        "A",
+        "Z",
+        ".",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 18,
+      "act": "compression",
+      "counters": [
+        {
+          "id": "parameters-after",
+          "value": 3.8,
+          "final": 3.8,
+          "settled": true
+        }
+      ],
+      "completeText": [
+        "counter:parameters-after",
+        "MODEL BOYUTU",
+        "milyar parametre",
+        "Phi-3-mini / 2024",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 19.6,
+      "act": "compression",
+      "counters": [
+        {
+          "id": "parameters-after",
+          "value": 3.8,
+          "final": 3.8,
+          "settled": true
+        }
+      ],
+      "completeText": [
+        "counter:parameters-after",
+        "MODEL BOYUTU",
+        "milyar parametre",
+        "Phi-3-mini / 2024",
+        "Alan oranı: 3,8 / 540",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 20,
+      "act": "measure",
+      "counters": [
+        {
+          "id": "reduction-ratio",
+          "value": 1,
+          "final": 142.10526315789474,
+          "settled": false
+        }
+      ],
+      "completeText": [
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 20.5,
+      "act": "measure",
+      "counters": [
+        {
+          "id": "reduction-ratio",
+          "value": 1.1,
+          "final": 142.10526315789474,
+          "settled": false
+        }
+      ],
+      "completeText": [
+        "counter:reduction-ratio",
+        "×",
+        "daha az parametre.",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 21.5,
+      "act": "measure",
+      "counters": [
+        {
+          "id": "reduction-ratio",
+          "value": 69.4,
+          "final": 142.10526315789474,
+          "settled": false
+        }
+      ],
+      "completeText": [
+        "counter:reduction-ratio",
+        "×",
+        "daha az parametre.",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 23,
+      "act": "measure",
+      "counters": [
+        {
+          "id": "reduction-ratio",
+          "value": 142.1,
+          "final": 142.10526315789474,
+          "settled": true
+        }
+      ],
+      "completeText": [
+        "counter:reduction-ratio",
+        "×",
+        "daha az parametre.",
+        "PaLM / 540 milyar",
+        "Phi-3-mini / 3,8 milyar",
+        "Ortak sıfır · doğrusal ölçek",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 25.5,
+      "act": "measure",
+      "counters": [
+        {
+          "id": "reduction-ratio",
+          "value": 142.1,
+          "final": 142.10526315789474,
+          "settled": true
+        }
+      ],
+      "completeText": [
+        "counter:reduction-ratio",
+        "×",
+        "daha az parametre.",
+        "PaLM / 540 milyar",
+        "Phi-3-mini / 3,8 milyar",
+        "Ortak sıfır · doğrusal ölçek",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 25.9,
+      "act": "measure",
+      "counters": [
+        {
+          "id": "reduction-ratio",
+          "value": 142.1,
+          "final": 142.10526315789474,
+          "settled": true
+        }
+      ],
+      "completeText": [
+        "counter:reduction-ratio",
+        "×",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 26,
+      "act": "conclusion",
+      "counters": [],
+      "completeText": [
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 26.7,
+      "act": "conclusion",
+      "counters": [],
+      "completeText": [
+        "Ölçek",
+        "değişti.",
+        "Daha az parametre.",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 28.2,
+      "act": "conclusion",
+      "counters": [],
+      "completeText": [
+        "Ölçek",
+        "değişti.",
+        "Daha az parametre.",
+        "Aynı eşiğin üstünde.",
+        "540 → 3,8",
+        "milyar parametre",
+        "2022 → 2024",
+        "MMLU > %60",
+        "Bu karşılaştırma tek bir test eşiğiyle sınırlıdır.",
+        "Genel zekâ veya tüm görevlerde eşit başarı anlamına gelmez.",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 30,
+      "act": "conclusion",
+      "counters": [],
+      "completeText": [
+        "Ölçek",
+        "değişti.",
+        "Daha az parametre.",
+        "Aynı eşiğin üstünde.",
+        "540 → 3,8",
+        "milyar parametre",
+        "2022 → 2024",
+        "MMLU > %60",
+        "Bu karşılaştırma tek bir test eşiğiyle sınırlıdır.",
+        "Genel zekâ veya tüm görevlerde eşit başarı anlamına gelmez.",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    },
+    {
+      "time": 32.9,
+      "act": "conclusion",
+      "counters": [],
+      "completeText": [
+        "Ölçek",
+        "değişti.",
+        "Daha az parametre.",
+        "Aynı eşiğin üstünde.",
+        "540 → 3,8",
+        "milyar parametre",
+        "2022 → 2024",
+        "MMLU > %60",
+        "Bu karşılaştırma tek bir test eşiğiyle sınırlıdır.",
+        "Genel zekâ veya tüm görevlerde eşit başarı anlamına gelmez.",
+        "AI / ÖLÇEK ARAŞTIRMASI",
+        "2022 — 2024",
+        "Stanford HAI · AI Index 2025"
+      ]
+    }
+  ],
+  "encodedRelease": {
+    "freshProjectInstall": true,
+    "fullDecodeExitCode": 0,
+    "sha256": "c9f03c615ffd02f936fd2665ef82984ddbfdd701ca10d38c387dbfed74ede666",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "60/1",
+          "duration": "33.000000"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "duration": "33.000000"
+        }
+      ],
+      "format": {
+        "duration": "33.000000",
+        "size": "6866157"
+      }
+    }
+  }
+}

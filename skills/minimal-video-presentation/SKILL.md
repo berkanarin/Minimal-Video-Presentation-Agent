@@ -23,6 +23,8 @@ Select by meaning first, then vary composition and physical behavior. A concise 
 
 Typography animates within its own block. Letters may stagger, separate and reassemble there; important words do not become chart particles. After the final letter settles, hold the complete message long enough to read. Data geometry and text are independent layers.
 
+Default to a counter on the first meaningful reveal of each main measured value. Dates and identifiers stay static; carry resolved values through transitions instead of repeatedly counting them from zero. Bind quantitative motion and its counter to the same value or pose, then hold the complete value and unit. For counters, responsive typography, or a revision that feels like slides, read [counters-and-response.md](references/counters-and-response.md). Reuse the behavior, not the previous film's layout, pressure device or scene order.
+
 Read [motion-engineering.md](references/motion-engineering.md) for time-pure choreography, organic division, contact physics, line segments, morph identity and camera control. Animate actor transforms and opacity. Keep geometry, font properties, path definitions and paint styles fixed; emulate reveals using transforms of static actors or opacity of prepared segments.
 
 ## Build with ft-motion

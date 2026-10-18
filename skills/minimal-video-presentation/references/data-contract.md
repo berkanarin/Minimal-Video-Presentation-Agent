@@ -30,6 +30,8 @@ For larger populations, pick a disclosed aggregate unit such as one dot = 100 re
 
 ## Encoding checks
 
+Counter values between endpoints are animation states, not additional samples. Preserve original endpoints and units, declare display rounding, and keep inequalities or uncertainty attached. A threshold counting to 60% is not a model score. Use the same scalar or pose for a quantitative counter and chart; see [counters-and-response.md](counters-and-response.md). The AI example has a separate continuous-data validator; it does not expand the integer-category starter's input contract.
+
 | Encoding | Correct mapping | Typical failure |
 | --- | --- | --- |
 | Unit dots | N = value / declared unit, with remainder policy | Decorative count presented as real count |

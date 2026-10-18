@@ -20,6 +20,8 @@ Letters can lean, approach, briefly separate, compress lightly or reveal by line
 
 ## Motion and rhythm
 
+Main numeric entrances default to counters; read [counters-and-response.md](counters-and-response.md) for exceptions, precision, shared geometry and readable settlement. Text can respond to a force within its own block while lines act as guides or boundaries. Choose the response from the meaning of the new data rather than repeating the AI example's matrix and pressure frame.
+
 Choose a few different verbs per film: gather, divide, travel, compare, collide, settle, resolve. Vary anticipation and travel time by actor role. A large body often begins later and settles longer than a small dot. Overlap related motion instead of making everything wait for a rigid serial chain. A mathematical spring alone does not create organic motion: contact timing, unequal delays, directional follow-through and pauses matter more.
 
 Use rhythm as contrast between quick activity and quiet comprehension. Think in phrases rather than repeating a beat per word. A short 0.15–0.3 s anticipation, 0.6–1.2 s travel and a longer settle may suit one actor, but other scenes can be calmer or more direct. Do not put a bounce on every label, point, camera and title.

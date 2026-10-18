@@ -1,0 +1,18 @@
+{
+  "title": "Ölçek değişti",
+  "source": {
+    "publisher": "Stanford HAI",
+    "report": "AI Index 2025 · Technical Performance · Finding 8",
+    "url": "https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance",
+    "accessed": "2026-10-18",
+    "period": "2022–2024"
+  },
+  "metric": "Smallest model exceeding 60% on MMLU, as reported by AI Index 2025",
+  "unit": "billion parameters",
+  "thresholdPercent": 60,
+  "models": [
+    {"name": "PaLM", "year": 2022, "parametersBillion": 540},
+    {"name": "Phi-3-mini", "year": 2024, "parametersBillion": 3.8}
+  ],
+  "interpretation": "The same benchmark threshold, not equal general intelligence or equal exact scores. Historical comparison, not a claim about current smallest models. Dot texture is schematic; area and comparison rails encode parameter ratio."
+}

@@ -4,9 +4,11 @@
 
 ft-motion motorunu kullanan, kurulabilir bir agent skill. Veriyi okur; film fikrini, enerji akışını ve görsel devamlılığı kurar. Uygun hareket dilini seçip düzenlenebilir bir projeden video üretir. Siyah-beyaz görsel dil; güçlü tipografi, açık veri karşılaştırmaları ve yerinde kullanılan organik hareketlerle çalışır.
 
-![İkinci Hayat: kırık konturdan tamamlanan şekle 32 saniyelik yönetilmiş film](media/second-life-directed.gif)
+![Ölçek değişti: counter, iki eksenli sıkışma ve çizgiye açılan nokta alanı](media/ai-scale.gif)
 
-*İkinci Hayat: 137 eşyanın 61 / 43 / 33 dağılımını anlatan 32 saniyelik gerçek çıktı. Veriler kurgusaldır. GIF sessizdir; [sesli MP4](media/second-life-directed.mp4), [önceki 44 saniyelik sürüm](media/second-life-before.mp4) ve [yönetmenlik kararı](docs/review-decision.md) incelenebilir.*
+*Ölçek değişti: 33 saniye, 1080p/60 fps. Noktalar aynı kompozisyonda taşınır, iki eksende sıkışır ve karşılaştırma çizgisine açılır. Sayılar counter olarak gelir; tipografi basınca tepki verir. GIF sessizdir; [sesli MP4](media/ai-scale.mp4), [kaynak veri](skills/minimal-video-presentation/assets/project/examples/ai-scale/data.json) ve [uygulama değerlendirmesi](docs/ai-scale-review.md) incelenebilir.*
+
+Veri, [Stanford AI Index 2025](https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance) içindeki tarihsel karşılaştırmadır: MMLU’da %60’ı aşan en küçük modelin boyutu, 2022’de 540 milyar parametreden 2024’te 3,8 milyara iner. Filmdeki 142,1× oranı bu iki değerden hesaplanır. Bu, genel zekâ veya bütün görevlerde eşit başarı iddiası değildir.
 
 ## İçinde ne var?
 
@@ -16,11 +18,12 @@ ft-motion motorunu kullanan, kurulabilir bir agent skill. Veriyi okur; film fikr
 | **Yönetmenlik katmanı** | Üç konseptin değerlendirilmesi, seçilen görsel fikir, enerji akışı, görüntü–metin sırası ve açılışa cevap veren kapanış |
 | **Devamlılık ve ortak zamanlama** | Aynı nesnenin pozunu taşıyan geçişler, konum/hız kontrolü ve hareketten hesaplanan ses anları |
 | **Hareket mühendisliği** | Zamanla deterministik animasyon, kimliği koruyan morph, esnek bölünme, temas, alanı koruyan birleşme, kamera ve çizgi davranışları |
+| **Counter ve tepki dili** | İlk ana sayı girişinde counter, geometriyle ortak değer, kuvvete tepki veren tipografi ve veriye göre değişen hareket evreleri |
 | **Veri sözleşmesi** | Birim, toplam, payda, gerçek ilişki, eksik veri ve yanıltıcı görselleştirmeler için kontroller |
 | **Çalışan başlangıç projesi** | ft-motion CLI/runtime, yerel Geist fontları, JSON verisi, hareketli tipografi, nokta grupları, karşılaştırma ve kapanış |
 | **Üretim araçları** | Proje oluşturma, reçete arama, veri doğrulama, önizleme, kare alma, MP4 render ve isteğe bağlı ses |
 
-**132 reçete bir tasarım ve uygulama havuzudur.** Her biri hazır çalıştırılabilir video şablonu değildir. Agent, brief için reçeteyi seçer, sahneyi kodlar ve gerçek render üzerinden değerlendirir. Paket, dört bölümlü 20 saniyelik başlangıç ile altı bölümlü 32 saniyelik yönetilmiş örneği içerir. İkinci örneğin treatment, zamanlama, fizik, ses ve kontrol kodları da düzenlenebilir.
+**132 reçete bir tasarım ve uygulama havuzudur.** Her biri hazır çalıştırılabilir video şablonu değildir. Agent, brief için reçeteyi seçer, sahneyi kodlar ve gerçek render üzerinden değerlendirir. Paket; 20 saniyelik başlangıç, 32 saniyelik İkinci Hayat ve 33 saniyelik Ölçek Değişti örneklerini içerir. Veri, treatment, hareket, ses ve kontrol kodları düzenlenebilir.
 
 ## Nasıl çalışır?
 
@@ -32,6 +35,8 @@ ft-motion motorunu kullanan, kurulabilir bir agent skill. Veriyi okur; film fikr
 6. **Render → gözden geçirme:** Veri doğruluğu, tipografi, ritim, temaslar ve son kare kontrol edilir.
 
 Sloganlar ve açıklamalar kendi metin blokları içinde hareket eder. Harfler ayrılıp birleşebilir; sonrasında tamamlanmış metin yeterince uzun tutulur. Veri noktaları kendi kimliklerini korur. Kamera ve morph, anlatımı desteklediği yerde kullanılır; her sahneye aynı geçiş uygulanmaz.
+
+Ana ölçümlerin ilk anlamlı görünümünde counter varsayılandır. Tarihler ve kimlikler sabit kalır; tamamlanan bir değer her sahnede yeniden sıfırdan sayılmaz. Sayı ve nicel hareket aynı değerden hesaplanır; okuma süresi son rakam yerleştikten sonra başlar. [Counter ve tepki rehberi](skills/minimal-video-presentation/references/counters-and-response.md), sıkışma dışında akış, kapasite, sınıflandırma ve belirsizlik için de seçim mantığı sunar. Her veri yeni bir konsept gerektirir; bu demodaki matris, basınç çerçevesi ve sahne sırası zorunlu değildir.
 
 ## Skill kurulumu
 
@@ -110,6 +115,10 @@ Başlangıç örneği **2–6 kategori, negatif olmayan tam sayılar ve toplam 1
 
 ## Yönetilmiş örneği yeniden üret
 
+![İkinci Hayat: kırık konturdan tamamlanan şekle yönetilmiş film](media/second-life-directed.gif)
+
+*137 eşyanın 61 / 43 / 33 dağılımını anlatan 32 saniyelik kurgusal veri filmi. [Sesli MP4](media/second-life-directed.mp4), [önceki 44 saniyelik sürüm](media/second-life-before.mp4) ve [yönetmenlik kararı](docs/review-decision.md).*
+
 Oluşturduğun proje klasöründen:
 
 ```sh
@@ -130,6 +139,22 @@ Veri ve sahne `examples/second-life-directed/` içindedir. Treatment, neden bu k
 | Ses zamanları ayrı yazılır | Temas sesi ekrandaki parçanın varışından hesaplanır |
 
 Bu tablo yaratıcı değerlendirmedir. Teknik kontroller okunabilirlik sınırlarını, kimlikleri, geçiş toleranslarını ve render bütünlüğünü doğrular; otomatik bir estetik puanı değildir. [Önce/sonra kareleri](media/second-life-comparison.jpg) ve iki MP4 aynı kurgusal veriyi kullanır.
+
+## Yapay zekâ demosunu yeniden üret
+
+Oluşturduğun proje klasöründen:
+
+```sh
+pnpm build:ai
+pnpm sound:ai
+pnpm review:ai
+pnpm preview:ai
+pnpm render:ai
+```
+
+Çıktı `examples/ai-scale/out/ai-scale.mp4` olur. `data.json` kaynak ve birimleri, `motion.js` aynı noktaların ortak pozlarını ve sayıyla alan ilişkisini, `scene.js` odometer ve kompozisyonu, `timeline.js` ses olaylarını içerir. [Tasarım ve okuma planı](skills/minimal-video-presentation/assets/project/examples/ai-scale/revision.md) uygulamanın sınırlarını açıklar.
+
+Bu örnek iki pozitif model boyutunu, milyar parametre birimini ve ortak test eşiğini doğrular; başlangıç örneğinin tam sayı kategori sözleşmesini genişletmez. Nokta sayısı şematiktir. Sıkışma counter’ı noktaların toplam alanını izler; oran counter’ı ile karşılaştırma çizgisi aynı zamandan hesaplanır. `lib/counters.mjs` artan/azalan değerler ve pozitif oranlar için tekrar kullanılabilir hesaplama sağlar. Örnekteki odometer yerleşimi pozitif sayılar içindir; negatif ölçümler için işaret ve hücre yerleşimi ayrıca uyarlanır.
 
 ## Hareket havuzunu keşfet
 
@@ -165,12 +190,13 @@ Aynı nokta ve çizgi dili içinde farklı ağırlık merkezleri, tipografi oran
 
 - Gerçek değer, birim, payda ve kategori bağı korunur.
 - Tam okuma anı, son harf yerleştikten ve kamera durduktan sonra başlar.
+- Counter son değer, işaret ve birime yerleştikten sonra okuma payı bırakılır; ara sayımlar tarihsel veri noktası olarak sunulmaz.
 - Çarpışma ve bölünme dekoratif olabilir; nicel kullanımda sayı ve alan anlamı açık kalır.
 - Hareketler mutlak zamandan hesaplanır; geri-ileri arama sonucu değiştirmez.
 - Her sahne aynı yerleşime, yay eğrisine veya geçişe zorlanmaz.
 - Kapanış, yeni bir gösteriden önce gerçek sonucu açıkça okutmaya ayrılır.
 
-[Skill talimatları](skills/minimal-video-presentation/SKILL.md) · [Film yönetimi](skills/minimal-video-presentation/references/film-direction.md) · [Art direction](skills/minimal-video-presentation/references/art-direction.md) · [Veri sözleşmesi](skills/minimal-video-presentation/references/data-contract.md) · [Hareket mühendisliği](skills/minimal-video-presentation/references/motion-engineering.md) · [Render ve inceleme](skills/minimal-video-presentation/references/render-and-review.md)
+[Skill talimatları](skills/minimal-video-presentation/SKILL.md) · [Film yönetimi](skills/minimal-video-presentation/references/film-direction.md) · [Art direction](skills/minimal-video-presentation/references/art-direction.md) · [Counter ve tepki](skills/minimal-video-presentation/references/counters-and-response.md) · [Veri sözleşmesi](skills/minimal-video-presentation/references/data-contract.md) · [Hareket mühendisliği](skills/minimal-video-presentation/references/motion-engineering.md) · [Render ve inceleme](skills/minimal-video-presentation/references/render-and-review.md)
 
 ## Kontroller ve katkı
 
@@ -182,9 +208,11 @@ pnpm test
 pnpm --dir skills/minimal-video-presentation/assets/project smoke
 pnpm --dir skills/minimal-video-presentation/assets/project build:directed
 pnpm --dir skills/minimal-video-presentation/assets/project review:directed
+pnpm --dir skills/minimal-video-presentation/assets/project build:ai
+pnpm --dir skills/minimal-video-presentation/assets/project review:ai
 ```
 
-Depo kontrolü reçete kimliklerini, dosya bağlantılarını ve JavaScript sözdizimini doğrular. Tip kontrolü veri doğrulayıcısını kapsar. Tarayıcı smoke testi altı veri kümesinde sınır durumlarını, kare sırasından bağımsızlığı ve konumların kadrajda kalmasını denetler; inceleme için 24 kare üretir. Görsel kalite ayrıca bu karelerde ve oynatılan videoda değerlendirilmelidir.
+Depo kontrolü reçete kimliklerini, dosya bağlantılarını ve JavaScript sözdizimini doğrular. Tip kontrolü veri doğrulayıcılarını, counter yardımcısını ve AI hareket modüllerini kapsar. Counter testleri işaretli değerleri, kesirleri, artış/azalışı, uç değerleri ve geçersiz girdileri içerir. AI incelemesi alan–counter ve çizgi–oran ilişkilerini, 34 karede metin sınırlarını ve 12 geri-ileri aramayı kontrol eder. Tarayıcı smoke testi altı başlangıç veri kümesinde sınır durumlarını, kare sırasından bağımsızlığı ve konumların kadrajda kalmasını denetler; inceleme için 24 kare üretir. Görsel kalite ayrıca bu karelerde ve oynatılan videoda değerlendirilmelidir.
 
 Yönetilmiş örneğin kontrolü 35 kare, 12 geri-ileri arama ve iki konum/hız devamlılığı kontrolü içerir. İsteğe bağlı [video inceleme aracı](skills/minimal-video-presentation/scripts/audit-video.py) Python ve `opencv-python` ile kodlanmış videoda hareketsiz aralıkları ölçer. Normal üretim için Python gerekmez; bu ölçümler yaratıcı kararın yerine geçmez.
 

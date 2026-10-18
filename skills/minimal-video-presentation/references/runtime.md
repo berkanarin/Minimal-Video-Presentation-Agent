@@ -47,10 +47,16 @@ Node 20+ and pnpm run the project. `puppeteer-core` controls an installed browse
 
 Local font files eliminate a network/font race. Keep the 400, 700 and 800 preloads in sync with the text weights you use. Font rendering can differ across browsers and platforms. Pin the dependency lockfile; test any runtime upgrade rather than claiming compatibility from version ranges alone.
 
-The syntax lint checks executable JavaScript. `typecheck` checks the data validator with TypeScript; it is not a claim that the entire inherited engine is fully typed. The unit tests cover data invariants. Run visual smoke tests as described in render-and-review before shipping a video.
+The syntax lint checks executable JavaScript. `typecheck` checks the starter data validator, shared counter helpers and AI model/motion modules with TypeScript; it is not a claim that the entire inherited engine is fully typed. The unit tests cover data and motion invariants. Run visual smoke tests as described in render-and-review before shipping a video.
 
 ## Directed worked example
 
 The separate `examples/second-life-directed` contains the 32-second worked film, with a treatment, shared timeline, named unit identities and pose-derived contact sound. Use `pnpm build:directed`, `pnpm sound:directed`, `pnpm review:directed`, `pnpm preview:directed` and `pnpm render:directed`. Build first: the physics file lives in ignored `out/` and is regenerated, not shipped as a prebuilt runtime dependency. The ordinary `pnpm build` and `pnpm render` continue to target the 20-second starter.
 
 This directed example uses exactly three positive category counts, total at most 200 and a third category of at most 36. Its semantic metaphor and text are directed for the sample. New data requires a corresponding review of layout and meaning, not an assumption that every dataset receives the same story.
+
+## Counter and response worked example
+
+`examples/ai-scale` is a separate 33-second historical model-size comparison using a continuous-data contract. Run `pnpm build:ai`, `pnpm sound:ai`, `pnpm review:ai`, `pnpm preview:ai` and `pnpm render:ai`. Output: `examples/ai-scale/out/ai-scale.mp4`. No baked physics file is required. Source JSON, model validator, shared counter helper, local odometer, shared actor poses, reading plan and sound cues travel with the project.
+
+The reference compares two chronological, positive model sizes in billions at a shared benchmark threshold. It is directed for that two-model story, not an automatic renderer for any pair of measurements. `lib/counters.mjs` supplies reusable time-pure count and positive-ratio clocks; the custom scene owns its units, layout, text, force directions and reading windows. Adapt these together for new data.

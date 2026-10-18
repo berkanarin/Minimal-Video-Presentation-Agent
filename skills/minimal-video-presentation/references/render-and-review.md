@@ -25,6 +25,8 @@ Test the supported boundary cases: two and six categories, one zero category, th
 
 ## Render and verify
 
+For counter scenes, inspect a digit carry, the final sign/decimal/unit and the last digit's stop. Start reading holds after that stop. Test increasing and decreasing values, precision and invalid inputs; verify any counter-to-area or counter-to-length coupling. Review [counters-and-response.md](counters-and-response.md) before reusing the AI example. Render jobs must have distinct output paths or run sequentially; never let concurrent encoders write the same MP4.
+
 Render with `pnpm render`; optional sound is made with `pnpm sound` first. Run FFprobe on the MP4 and verify width, height, frame rate, duration and audio presence. If audio is unexpectedly shorter, regenerate it; automatic muxing uses the shorter stream. Inspect a final frame and play the output. Do not describe a test as passed unless it actually ran.
 
 ## Deliverables and evidence

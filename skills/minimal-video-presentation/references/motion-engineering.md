@@ -12,6 +12,8 @@ Animate only **actor transforms and opacity**. A disk is a static unit circle tr
 
 ## Organic division
 
+For staged pressure, per-letter response, counters or a shared field continuing into another encoding, read [counters-and-response.md](counters-and-response.md). The executable AI example shows one two-axis response; its matrix, timing, direction and composition are specific to that data. Sorting, growth or flow need their own force and response.
+
 Give each group an identity and area before moving. For value `v_i` and total `V`, use `r_i = R * sqrt(v_i / V)` if the disk area encodes amount. Stage splitting as anticipation, neck stretch, release, recoil and calm separation. Child centers can initially preserve the parent center of mass: `sum(v_i * p_i) / V = parentPosition`. Do not apply identical trajectories and identical delays to both children.
 
 A useful large split might first separate an aggregate and one subgroup, then release the remaining subgroups. This sequence supports the narrative; it must still show the final exact values. Unequal masses call for unequal reaction distances. Keep labels out of the elastic transform and reveal them once the shapes settle.
