@@ -1,0 +1,6 @@
+interface:
+  display_name: "Minimal Video Presentation"
+  short_description: "Veriyi nokta, çizgi ve tipografiyle hareketlendir"
+  default_prompt: "Use $minimal-video-presentation to turn my data into a readable monochrome ft-motion presentation."
+policy:
+  allow_implicit_invocation: true

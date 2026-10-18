@@ -1,0 +1,10 @@
+{
+  "name": "minimal-video-presentation-skill",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "node scripts/verify.mjs",
+    "typecheck": "pnpm --dir skills/minimal-video-presentation/assets/project typecheck",
+    "test": "pnpm --dir skills/minimal-video-presentation/assets/project test"
+  }
+}

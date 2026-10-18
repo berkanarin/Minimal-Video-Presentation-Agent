@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ft-motion</title>
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box;min-inline-size:0}
+  html,body{margin:0;inline-size:100%;block-size:100%;background:oklch(100% 0 none);color:oklch(21% .006 285);font-family:Geist,sans-serif}
+  body{display:grid;grid-template-rows:minmax(0,1fr) 40px;justify-items:center;align-items:center;overflow:clip}
+  canvas{display:block;inline-size:min(100%,calc((100dvh - 40px)*var(--ratio,1.7777778)));block-size:auto;max-inline-size:100%;aspect-ratio:var(--ratio,1.7777778)}
+  #hud{font:400 16px/1.65 Geist,sans-serif;color:oklch(55% 0 none);padding-inline:1rem}
+  #err{position:fixed;inset:1.5rem;color:oklch(21% .006 285);font:400 16px/1.65 Geist,sans-serif;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"></div>
+<script type="module">
+// /engine/player.html?project=examples/hello[&lang=en][&t=3.5][&render=1]
+const qs = new URLSearchParams(location.search);
+const dir = (qs.get('project') || '').replace(/^\/+|\/+$/g, '')
+  .split('/').filter(seg => seg && seg !== '.' && seg !== '..').join('/');
+try {
+  const cfg = await (await fetch(`/${dir}/project.json`)).json();
+  document.getElementById('c').style.setProperty('--ratio', String(cfg.width / cfg.height));
+  // fonts: "@fontsource/geist/700.css" resolves from node_modules, anything else from the project folder
+  await Promise.all((cfg.fonts?.css ?? []).map(href => new Promise((ok, fail) => {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href.startsWith('@') ? `/node_modules/${href}` : `/${dir}/${href}`;
+    l.onload = ok; l.onerror = () => fail(new Error(`font css not found: ${href}`));
+    document.head.append(l);
+  })));
+  const sample = cfg.fonts?.sample ?? 'AaBbÇçĞğİıÖöŞşÜüÄäÉéÑñß0123456789$€₺%·—›';
+  await Promise.all((cfg.fonts?.preload ?? []).map(spec => document.fonts.load(spec, sample)));
+  await document.fonts.ready;
+  const { boot } = await import('/engine/core.js');
+  const scene = (await import(`/${dir}/${cfg.scene ?? 'scene.js'}`)).default;
+  await boot(scene, cfg);
+} catch (e) {
+  window.__error = String(e.stack || e);
+  const el = document.createElement('div'); el.id = 'err'; el.textContent = window.__error; document.body.append(el);
+}
+</script>
+</body>
+</html>

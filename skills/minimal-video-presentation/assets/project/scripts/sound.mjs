@@ -1,0 +1,6 @@
+import fs from 'node:fs';
+const rate=48000,duration=20,frames=rate*duration,buffer=Buffer.alloc(44+frames*2);
+buffer.write('RIFF');buffer.writeUInt32LE(36+frames*2,4);buffer.write('WAVEfmt ',8);buffer.writeUInt32LE(16,16);buffer.writeUInt16LE(1,20);buffer.writeUInt16LE(1,22);buffer.writeUInt32LE(rate,24);buffer.writeUInt32LE(rate*2,28);buffer.writeUInt16LE(2,32);buffer.writeUInt16LE(16,34);buffer.write('data',36);buffer.writeUInt32LE(frames*2,40);
+const cues=[{at:.2,hz:640,gain:.07},{at:4.6,hz:380,gain:.045},{at:5.8,hz:760,gain:.06},{at:10,hz:480,gain:.045},{at:10.8,hz:880,gain:.06},{at:15.5,hz:320,gain:.04},{at:16.3,hz:680,gain:.06}];
+for(let i=0;i<frames;i++){let sample=0;for(const cue of cues){const t=i/rate-cue.at;if(t>=0&&t<.18)sample+=cue.gain*Math.sin(2*Math.PI*cue.hz*t)*Math.sin(Math.min(1,t/.006)*Math.PI/2)*Math.exp(-t*35);}buffer.writeInt16LE(Math.round(Math.max(-1,Math.min(1,sample))*32767),44+i*2);}
+const out=new URL('../examples/presentation/out/',import.meta.url);fs.mkdirSync(out,{recursive:true});fs.writeFileSync(new URL('audio.wav',out),buffer);fs.writeFileSync(new URL('sound-cues.json',out),JSON.stringify(cues,null,2));console.log('Created quiet, original 48 kHz mono cues; reading windows remain quiet.');
