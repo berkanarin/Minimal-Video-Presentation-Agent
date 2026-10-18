@@ -1,0 +1,224 @@
+{
+  "meaning": "Pixel-change evidence for review, not a design score. Compression, scale and sparse geometry affect these measurements.",
+  "current": {
+    "file": "second-life-directed.mp4",
+    "fps": 60.0,
+    "frames": 1920,
+    "duration": 32.0,
+    "differenceThreshold": 0.045,
+    "ignoredBottomPixels": 96,
+    "meanFrameDifference": 0.7308,
+    "longestNearStillSeconds": 4.95,
+    "nearStillShare": 0.4184,
+    "quietRuns": [
+      {
+        "from": 1.967,
+        "to": 2.633,
+        "seconds": 0.667,
+        "overlapsReading": true
+      },
+      {
+        "from": 10.267,
+        "to": 11.0,
+        "seconds": 0.733,
+        "overlapsReading": true
+      },
+      {
+        "from": 11.017,
+        "to": 12.0,
+        "seconds": 0.983,
+        "overlapsReading": true
+      },
+      {
+        "from": 12.017,
+        "to": 13.233,
+        "seconds": 1.217,
+        "overlapsReading": true
+      },
+      {
+        "from": 22.7,
+        "to": 24.683,
+        "seconds": 1.983,
+        "overlapsReading": true
+      },
+      {
+        "from": 27.05,
+        "to": 32.0,
+        "seconds": 4.95,
+        "overlapsReading": true
+      }
+    ],
+    "motionBySecond": [
+      0.184,
+      0.3335,
+      0.1619,
+      0.6419,
+      1.5103,
+      2.8792,
+      2.1575,
+      1.1347,
+      3.0196,
+      0.3076,
+      0.0563,
+      0.0345,
+      0.0144,
+      1.3197,
+      2.5011,
+      0.3466,
+      0.1693,
+      0.1424,
+      0.2162,
+      0.2559,
+      0.2408,
+      3.9366,
+      0.2278,
+      0.0004,
+      0.1684,
+      1.0364,
+      0.3582,
+      0.0053,
+      0.0039,
+      0.0054,
+      0.004,
+      0.0011
+    ]
+  },
+  "reference": {
+    "file": "second-life-before.mp4",
+    "fps": 60.0,
+    "frames": 2640,
+    "duration": 44.0,
+    "differenceThreshold": 0.045,
+    "ignoredBottomPixels": 96,
+    "meanFrameDifference": 0.5126,
+    "longestNearStillSeconds": 5.817,
+    "nearStillShare": 0.587,
+    "quietRuns": [
+      {
+        "from": 4.417,
+        "to": 5.9,
+        "seconds": 1.483
+      },
+      {
+        "from": 7.267,
+        "to": 8.117,
+        "seconds": 0.85
+      },
+      {
+        "from": 11.8,
+        "to": 14.417,
+        "seconds": 2.617
+      },
+      {
+        "from": 16.767,
+        "to": 21.283,
+        "seconds": 4.517
+      },
+      {
+        "from": 23.833,
+        "to": 28.433,
+        "seconds": 4.6
+      },
+      {
+        "from": 30.85,
+        "to": 35.283,
+        "seconds": 4.433
+      },
+      {
+        "from": 38.183,
+        "to": 44.0,
+        "seconds": 5.817
+      }
+    ],
+    "motionBySecond": [
+      0.6444,
+      2.2467,
+      2.1487,
+      1.8346,
+      0.162,
+      0.0318,
+      1.6153,
+      0.0593,
+      0.5347,
+      0.7566,
+      0.4816,
+      0.0792,
+      0.0001,
+      0.0002,
+      0.0856,
+      1.3308,
+      0.2164,
+      0.0036,
+      0.0002,
+      0.0002,
+      0.0005,
+      0.1637,
+      0.4161,
+      0.5466,
+      0.0005,
+      0.0001,
+      0.0001,
+      0.0003,
+      0.1089,
+      0.5301,
+      0.2191,
+      0.0003,
+      0.0001,
+      0.0001,
+      0.0004,
+      3.3295,
+      4.8159,
+      0.1678,
+      0.0135,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001
+    ]
+  },
+  "declaredReadWindows": [
+    {
+      "act": "hook",
+      "read": [
+        1,
+        2.5
+      ]
+    },
+    {
+      "act": "population",
+      "read": [
+        5,
+        7.25
+      ]
+    },
+    {
+      "act": "evidence",
+      "read": [
+        10.4,
+        13.2
+      ]
+    },
+    {
+      "act": "component",
+      "read": [
+        16.3,
+        18.4
+      ]
+    },
+    {
+      "act": "repair",
+      "read": [
+        22.7,
+        24.65
+      ]
+    },
+    {
+      "act": "answer",
+      "read": [
+        27.25,
+        31.9
+      ]
+    }
+  ]
+}

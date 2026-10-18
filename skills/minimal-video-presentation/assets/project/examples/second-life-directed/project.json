@@ -1,0 +1,21 @@
+{
+  "name": "second-life-directed",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "duration": 32,
+  "subframes": 6,
+  "shutter": 0.28,
+  "scene": "scene.js",
+  "fonts": {
+    "css": [
+      "../presentation/fonts/fonts.css"
+    ],
+    "preload": [
+      "400 48px Geist",
+      "700 96px Geist",
+      "800 192px Geist"
+    ]
+  },
+  "audio": "audio.wav"
+}

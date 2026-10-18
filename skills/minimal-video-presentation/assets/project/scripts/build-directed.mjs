@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import {validateData} from '../lib/data.mjs';
+import {ACTS,PICTURE_ONLY,EVENTS} from '../examples/second-life-directed/timeline.js';
+const base=new URL('../examples/second-life-directed/',import.meta.url);
+const data=validateData(JSON.parse(fs.readFileSync(new URL('data.json',base),'utf8')));
+if(data.categories.length!==3||data.categories.some(c=>c.value<1)||data.total>200||data.categories[2].value>36)throw Error('Directed layout requires three positive categories, total <= 200, third category <= 36.');
+fs.writeFileSync(new URL('model.js',base),'export const MODEL = '+JSON.stringify(data,null,2)+';\n');
+fs.mkdirSync(new URL('out/',base),{recursive:true});
+fs.writeFileSync(new URL('out/intent.json',base),JSON.stringify({readWindows:ACTS.map(a=>({act:a.id,read:a.read})),pictureOnly:PICTURE_ONLY,events:EVENTS},null,2));
+console.log(`Directed film: ${data.total} exact units; ${data.categories.map(c=>c.value).join(' / ')}.`);

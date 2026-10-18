@@ -2,32 +2,34 @@
 
 **Verilerini nokta, çizgi ve tipografiyle anlat.**
 
-ft-motion motorunu kullanan, kurulabilir bir agent skill. Veriyi okur, görsel anlatıyı planlar, uygun hareket dilini seçer ve düzenlenebilir bir projeden video üretir. Siyah-beyaz görsel dil; güçlü tipografi, açık veri karşılaştırmaları ve yerinde kullanılan organik hareketlerle çalışır.
+ft-motion motorunu kullanan, kurulabilir bir agent skill. Veriyi okur; film fikrini, enerji akışını ve görsel devamlılığı kurar. Uygun hareket dilini seçip düzenlenebilir bir projeden video üretir. Siyah-beyaz görsel dil; güçlü tipografi, açık veri karşılaştırmaları ve yerinde kullanılan organik hareketlerle çalışır.
 
-![ft-motion ile üretilen 20 saniyelik veri sunumu](media/starter.gif)
+![İkinci Hayat: kırık konturdan tamamlanan şekle 32 saniyelik yönetilmiş film](media/second-life-directed.gif)
 
-*Başlangıç projesinden gerçek çıktı. 84 fikir ve üç çalışma alanı içeren kurgusal veri. GIF sessizdir; [MP4 örneğinde](media/demo.mp4) minimal ses vurguları bulunur.*
+*İkinci Hayat: 137 eşyanın 61 / 43 / 33 dağılımını anlatan 32 saniyelik gerçek çıktı. Veriler kurgusaldır. GIF sessizdir; [sesli MP4](media/second-life-directed.mp4), [önceki 44 saniyelik sürüm](media/second-life-before.mp4) ve [yönetmenlik kararı](docs/review-decision.md) incelenebilir.*
 
 ## İçinde ne var?
 
 | Parça | İşlevi |
 | --- | --- |
 | **132 sahne reçetesi** | Anlatım amacı, veri uygunluğu, giriş–okuma–çıkış koreografisi, varyasyonlar ve tasarım riskleri |
-| **Motion direction rehberi** | Ölçek, kompozisyon, tipografik hiyerarşi, ritim, geçiş ve kapanış kararları |
+| **Yönetmenlik katmanı** | Üç konseptin değerlendirilmesi, seçilen görsel fikir, enerji akışı, görüntü–metin sırası ve açılışa cevap veren kapanış |
+| **Devamlılık ve ortak zamanlama** | Aynı nesnenin pozunu taşıyan geçişler, konum/hız kontrolü ve hareketten hesaplanan ses anları |
 | **Hareket mühendisliği** | Zamanla deterministik animasyon, kimliği koruyan morph, esnek bölünme, temas, alanı koruyan birleşme, kamera ve çizgi davranışları |
 | **Veri sözleşmesi** | Birim, toplam, payda, gerçek ilişki, eksik veri ve yanıltıcı görselleştirmeler için kontroller |
 | **Çalışan başlangıç projesi** | ft-motion CLI/runtime, yerel Geist fontları, JSON verisi, hareketli tipografi, nokta grupları, karşılaştırma ve kapanış |
 | **Üretim araçları** | Proje oluşturma, reçete arama, veri doğrulama, önizleme, kare alma, MP4 render ve isteğe bağlı ses |
 
-**132 reçete bir tasarım ve uygulama havuzudur.** Her biri hazır çalıştırılabilir video şablonu değildir. Agent, brief için reçeteyi seçer, sahneyi kodlar ve gerçek render üzerinden değerlendirir. Paketle birlikte verilen çalışan örnek dört bölümlü, 20 saniyelik bir başlangıçtır.
+**132 reçete bir tasarım ve uygulama havuzudur.** Her biri hazır çalıştırılabilir video şablonu değildir. Agent, brief için reçeteyi seçer, sahneyi kodlar ve gerçek render üzerinden değerlendirir. Paket, dört bölümlü 20 saniyelik başlangıç ile altı bölümlü 32 saniyelik yönetilmiş örneği içerir. İkinci örneğin treatment, zamanlama, fizik, ses ve kontrol kodları da düzenlenebilir.
 
 ## Nasıl çalışır?
 
 1. **Veri → anlatı:** Asıl mesaj, sayılar, birimler ve kaynak belirlenir.
-2. **Anlatı → storyboard:** Her sahnenin görsel kodlaması ve tam okunacağı aralık tasarlanır.
-3. **Storyboard → koreografi:** Anlama uygun reçeteler seçilir; yerleşim, hareket ve geçişler çeşitlendirilir.
-4. **Koreografi → ft-motion:** Zaman üzerinden hesaplanan Canvas sahneleri yazılır.
-5. **Render → gözden geçirme:** Veri doğruluğu, tipografi, ritim, temaslar ve son kare kontrol edilir.
+2. **Anlatı → konsept:** Kısa alternatifler değerlendirilir; filmin taşıdığı görsel fikir ve dönüşüm seçilir.
+3. **Konsept → treatment:** Enerji akışı, kanıt, sessiz görüntü anları, tam okuma aralıkları ve kapanış yazılır.
+4. **Treatment → koreografi:** Anlama uygun reçeteler seçilir; yerleşim, hareket ve geçişler çeşitlendirilir.
+5. **Koreografi → ft-motion:** Zaman üzerinden hesaplanan Canvas sahneleri yazılır.
+6. **Render → gözden geçirme:** Veri doğruluğu, tipografi, ritim, temaslar ve son kare kontrol edilir.
 
 Sloganlar ve açıklamalar kendi metin blokları içinde hareket eder. Harfler ayrılıp birleşebilir; sonrasında tamamlanmış metin yeterince uzun tutulur. Veri noktaları kendi kimliklerini korur. Kamera ve morph, anlatımı desteklediği yerde kullanılır; her sahneye aynı geçiş uygulanmaz.
 
@@ -106,6 +108,29 @@ pnpm render
 
 Başlangıç örneği **2–6 kategori, negatif olmayan tam sayılar ve toplam 1–600 öğeyi** destekler. İlk iki görünümde bir nokta bir öğedir. Sonraki grafikte bir uç noktası bir kategoriyi temsil eder ve kesin değer etiketlenir. Büyük gruplar okunaklı bir nokta matrisine geçer. Kesirler, negatifler, zaman serileri veya daha büyük veriler için agent model ve sahneyi birlikte uyarlamalıdır; sessiz yuvarlama yapılmaz.
 
+## Yönetilmiş örneği yeniden üret
+
+Oluşturduğun proje klasöründen:
+
+```sh
+pnpm build:directed
+pnpm sound:directed
+pnpm review:directed
+pnpm preview:directed
+pnpm render:directed
+```
+
+Veri ve sahne `examples/second-life-directed/` içindedir. Treatment, neden bu konseptin seçildiğini ve hangi görüntünün nicel kanıt, hangisinin temsili anlatım olduğunu açıklar. Çıktı `examples/second-life-directed/out/second-life-directed.mp4` olur. Bu örnek üç pozitif kategori, toplam en fazla 200 birim ve üçüncü grupta en fazla 36 birim için sahnelenmiştir; başka veri veya metinde yerleşim ve okuma yeniden değerlendirilir.
+
+| Önceki örnek | Yönetilmiş sürüm |
+| --- | --- |
+| 44 saniye; altı ayrı görselleştirme | 32 saniye; kırılma, seçim, tamamlama ve cevap |
+| Dağılım farklı biçimlerde tekrar gösterilir | Dağılım bir kez açıkça okunur; sonuçta özetlenir |
+| Benzer giriş–bekleme–çıkış ritmi | Fiziksel birikim, veri okuması, seçici detay ve tek belirgin görsel zirve |
+| Ses zamanları ayrı yazılır | Temas sesi ekrandaki parçanın varışından hesaplanır |
+
+Bu tablo yaratıcı değerlendirmedir. Teknik kontroller okunabilirlik sınırlarını, kimlikleri, geçiş toleranslarını ve render bütünlüğünü doğrular; otomatik bir estetik puanı değildir. [Önce/sonra kareleri](media/second-life-comparison.jpg) ve iki MP4 aynı kurgusal veriyi kullanır.
+
 ## Hareket havuzunu keşfet
 
 [Tüm reçeteler ve kullanım alanları](skills/minimal-video-presentation/references/catalog.md)
@@ -145,7 +170,7 @@ Aynı nokta ve çizgi dili içinde farklı ağırlık merkezleri, tipografi oran
 - Her sahne aynı yerleşime, yay eğrisine veya geçişe zorlanmaz.
 - Kapanış, yeni bir gösteriden önce gerçek sonucu açıkça okutmaya ayrılır.
 
-[Skill talimatları](skills/minimal-video-presentation/SKILL.md) · [Art direction](skills/minimal-video-presentation/references/art-direction.md) · [Veri sözleşmesi](skills/minimal-video-presentation/references/data-contract.md) · [Hareket mühendisliği](skills/minimal-video-presentation/references/motion-engineering.md) · [Render ve inceleme](skills/minimal-video-presentation/references/render-and-review.md)
+[Skill talimatları](skills/minimal-video-presentation/SKILL.md) · [Film yönetimi](skills/minimal-video-presentation/references/film-direction.md) · [Art direction](skills/minimal-video-presentation/references/art-direction.md) · [Veri sözleşmesi](skills/minimal-video-presentation/references/data-contract.md) · [Hareket mühendisliği](skills/minimal-video-presentation/references/motion-engineering.md) · [Render ve inceleme](skills/minimal-video-presentation/references/render-and-review.md)
 
 ## Kontroller ve katkı
 
@@ -155,11 +180,19 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm --dir skills/minimal-video-presentation/assets/project smoke
+pnpm --dir skills/minimal-video-presentation/assets/project build:directed
+pnpm --dir skills/minimal-video-presentation/assets/project review:directed
 ```
 
 Depo kontrolü reçete kimliklerini, dosya bağlantılarını ve JavaScript sözdizimini doğrular. Tip kontrolü veri doğrulayıcısını kapsar. Tarayıcı smoke testi altı veri kümesinde sınır durumlarını, kare sırasından bağımsızlığı ve konumların kadrajda kalmasını denetler; inceleme için 24 kare üretir. Görsel kalite ayrıca bu karelerde ve oynatılan videoda değerlendirilmelidir.
 
+Yönetilmiş örneğin kontrolü 35 kare, 12 geri-ileri arama ve iki konum/hız devamlılığı kontrolü içerir. İsteğe bağlı [video inceleme aracı](skills/minimal-video-presentation/scripts/audit-video.py) Python ve `opencv-python` ile kodlanmış videoda hareketsiz aralıkları ölçer. Normal üretim için Python gerekmez; bu ölçümler yaratıcı kararın yerine geçmez.
+
 Yeni reçete eklerken anlamını, veri sınırlarını, üç hareket evresini ve riskini yaz. `references/catalog.json` ile ilgili reçete dosyasını ve katalog dizinini birlikte güncelle. Hazır çalışan bir sahne ekliyorsan gerçek render ve doğrulama kanıtı ekle; bir tasarım fikrini test edilmiş özellik gibi adlandırma.
+
+## Yöntem kaynağı
+
+Konsept geliştirme, metin–görüntü sırası ve sahneler arası momentum yaklaşımında [Cinetic](https://github.com/Leonxlnx/cinetic) kaynaklarından yararlanıldı. Yönetmenlik rehberi ve ft-motion uygulaması bu proje için yazıldı; Cinetic kurulumu veya farklı bir render motoru gerekmez.
 
 ## Lisans
 

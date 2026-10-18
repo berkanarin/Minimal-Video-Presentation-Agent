@@ -30,3 +30,7 @@ Render with `pnpm render`; optional sound is made with `pnpm sound` first. Run F
 ## Deliverables and evidence
 
 Include editable source, source data and interpretation notes, storyboard with full-reading intervals, MP4, representative frames and optional cue sheet. State unsupported inputs or unfinished motion honestly. Keep outputs outside tracked source unless the user requests a showcase. A client-provided reference is not automatically licensed for redistribution; publish only project output and cleared assets, preserving runtime/font licenses.
+
+## Comparative direction review
+
+For a revision described as flat or lacking impact, follow [film-direction.md](film-direction.md). Keep the previous MP4. Compare the same data and state whether shorter duration, stronger concept, clearer reading and better continuity actually improved the film. Separate author judgment from script results. The optional `scripts/audit-video.py` measures near-still runs; declare purposeful read/end holds, inspect the encoded frames and do not optimize the film for a pixel-change score.

@@ -1,6 +1,6 @@
 {
   "name": "minimal-video-presentation-agent",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -18,7 +18,13 @@
     "sheet": "node ft.mjs sheet examples/presentation 12",
     "sound": "node scripts/sound.mjs",
     "render": "node ft.mjs render examples/presentation",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "build:directed": "node scripts/build-directed.mjs && node scripts/bake-directed.mjs",
+    "preview:directed": "node ft.mjs preview examples/second-life-directed --port 5182",
+    "stills:directed": "node ft.mjs stills examples/second-life-directed 1.5s,6s,11s,17s,23s,29s --sub 1",
+    "sound:directed": "node examples/second-life-directed/audio.mjs",
+    "render:directed": "node ft.mjs render examples/second-life-directed",
+    "review:directed": "node scripts/review-directed.mjs"
   },
   "dependencies": {
     "puppeteer-core": "24.0.0"
