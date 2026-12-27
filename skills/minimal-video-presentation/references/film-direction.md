@@ -28,6 +28,8 @@ Vary typography by role: whole-word entrance, grouped phrase reveal, a restraine
 
 For every boundary write the carried object or anchor, outgoing and incoming position, scale, opacity and velocity. Use one shared pose function when the same object appears on both sides. A match requires more than matching positions: if one side stops and the next starts abruptly, the seam still jerks.
 
+For a film whose dots pass through every scene, use [seam-choreography.md](seam-choreography.md).
+
 Use velocity continuation only when it serves the direction of the story. A calm cut is appropriate between independent claims. A macro detail can follow a real selected item; it need not become a tour of a single giant canvas. Keep camera travel out of full reading windows. Transform static actors for masks, irises and scale reveals; do not animate paint properties or geometry.
 
 ## One clock for action and sound

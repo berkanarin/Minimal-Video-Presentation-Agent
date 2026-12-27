@@ -17,9 +17,11 @@ Maintain one compact planning document: `treatment.md` for a directed film, or t
 
 For a new multi-scene film, read [film-direction.md](references/film-direction.md) before picking recipes. Record the chosen concept, visual rule, energy arc and picture/copy exchange in the plan. A list of varied scenes is not yet a film. On a revision, identify the weakest passage and its narrative job before adding techniques.
 
-Read [art-direction.md](references/art-direction.md) for typography, scale, density, rhythm and ending. Search [the scene library](references/catalog.md), or run `node <skill-dir>/scripts/catalog.mjs --query <term>`; read only the 2–5 recipes relevant to the current brief. The **132 recipes are design guidance, not 132 executable templates**.
+Read [art-direction.md](references/art-direction.md) for typography, scale, density, rhythm and ending. Search [the scene library](references/catalog.md), or run `node <skill-dir>/scripts/catalog.mjs --query <term>`; read only the 2–5 recipes relevant to the current brief. The **142 recipes are design guidance, not 142 executable templates**.
 
 Select by meaning first, then vary composition and physical behavior. A concise film can pair a generous number, an area-preserving split, a stem chart and a quiet typographic ending. Longer or different briefs need different choices. Do not impose a fixed number of scenes, constant left-copy/right-graphic layout, a compulsory camera tour, morph on every cut, or the same spring on all actors.
+
+For three or more consecutive facts, or a revision described as disconnected, abrupt or repetitive, read [seam-choreography.md](references/seam-choreography.md). It covers dots that travel from one figure into the next, distinct verbs per scene, and a finale without a number wall.
 
 Typography animates within its own block. Letters may stagger, separate and reassemble there; important words do not become chart particles. After the final letter settles, hold the complete message long enough to read. Data geometry and text are independent layers.
 

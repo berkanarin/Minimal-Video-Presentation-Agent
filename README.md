@@ -14,16 +14,17 @@ Veri, [Stanford AI Index 2025](https://hai.stanford.edu/ai-index/2025-ai-index-r
 
 | Parça | İşlevi |
 | --- | --- |
-| **132 sahne reçetesi** | Anlatım amacı, veri uygunluğu, giriş–okuma–çıkış koreografisi, varyasyonlar ve tasarım riskleri |
+| **142 sahne reçetesi** | Anlatım amacı, veri uygunluğu, giriş–okuma–çıkış koreografisi, varyasyonlar ve tasarım riskleri |
 | **Yönetmenlik katmanı** | Üç konseptin değerlendirilmesi, seçilen görsel fikir, enerji akışı, görüntü–metin sırası ve açılışa cevap veren kapanış |
 | **Devamlılık ve ortak zamanlama** | Aynı nesnenin pozunu taşıyan geçişler, konum/hız kontrolü ve hareketten hesaplanan ses anları |
+| **Kesintisiz geçiş motoru** | Bir sahnenin noktalarını sonraki sahneye taşıyan 10 yol, farklı sayılar arasında mürekkebi koruyan devir, birçok yerden yanan alan ve kalabalıktan işarete kapanış |
 | **Hareket mühendisliği** | Zamanla deterministik animasyon, kimliği koruyan morph, esnek bölünme, temas, alanı koruyan birleşme, kamera ve çizgi davranışları |
 | **Counter ve tepki dili** | İlk ana sayı girişinde counter, geometriyle ortak değer, kuvvete tepki veren tipografi ve veriye göre değişen hareket evreleri |
 | **Veri sözleşmesi** | Birim, toplam, payda, gerçek ilişki, eksik veri ve yanıltıcı görselleştirmeler için kontroller |
 | **Çalışan başlangıç projesi** | ft-motion CLI/runtime, yerel Geist fontları, JSON verisi, hareketli tipografi, nokta grupları, karşılaştırma ve kapanış |
 | **Üretim araçları** | Proje oluşturma, reçete arama, veri doğrulama, önizleme, kare alma, MP4 render ve isteğe bağlı ses |
 
-**132 reçete bir tasarım ve uygulama havuzudur.** Her biri hazır çalıştırılabilir video şablonu değildir. Agent, brief için reçeteyi seçer, sahneyi kodlar ve gerçek render üzerinden değerlendirir. Paket; 20 saniyelik başlangıç, 32 saniyelik İkinci Hayat ve 33 saniyelik Ölçek Değişti örneklerini içerir. Veri, treatment, hareket, ses ve kontrol kodları düzenlenebilir.
+**142 reçete bir tasarım ve uygulama havuzudur.** Her biri hazır çalıştırılabilir video şablonu değildir. Agent, brief için reçeteyi seçer, sahneyi kodlar ve gerçek render üzerinden değerlendirir. Paket; 20 saniyelik başlangıç, 27 saniyelik Kesintisiz Akış, 32 saniyelik İkinci Hayat ve 33 saniyelik Ölçek Değişti örneklerini içerir. Veri, treatment, hareket, ses ve kontrol kodları düzenlenebilir.
 
 ## Nasıl çalışır?
 
@@ -113,6 +114,29 @@ pnpm render
 
 Başlangıç örneği **2–6 kategori, negatif olmayan tam sayılar ve toplam 1–600 öğeyi** destekler. İlk iki görünümde bir nokta bir öğedir. Sonraki grafikte bir uç noktası bir kategoriyi temsil eder ve kesin değer etiketlenir. Büyük gruplar okunaklı bir nokta matrisine geçer. Kesirler, negatifler, zaman serileri veya daha büyük veriler için agent model ve sahneyi birlikte uyarlamalıdır; sessiz yuvarlama yapılmaz.
 
+## Kesintisiz akış örneği
+
+![Kesintisiz akış: aynı noktalar halka, ses dalgası, saat, küre ve sap grafiği olur; sonunda kendi toplamlarını yazar](media/continuous-take.gif)
+
+*Bir atölyenin yılı: 27 saniye, kurgusal veri. Kesme yok; bir sahnenin noktaları sonraki sahnenin noktaları oluyor. Altı geçişin hiçbiri tekrar etmiyor. Kapanışta alan aynı anda birçok yerden yanıyor ve 1.188 nokta kendi toplamını yazıyor. [Sesli MP4](media/continuous-take.mp4) ve [geçiş rehberi](skills/minimal-video-presentation/references/seam-choreography.md).*
+
+```sh
+pnpm build:take
+pnpm sound:take
+pnpm review:take
+pnpm render:take
+```
+
+Kendi filminde `lib/seams.mjs` tek başına kullanılabilir:
+
+```js
+import {pairActors, travel, handoffRadius, seedOf} from './lib/seams.mjs';
+
+const pairs = pairActors(pointsA, pointsB);          // sayıları farklı olabilir
+const [x, y] = travel('horizon', k, a, b, {seed: seedOf(i)}); // k: 0..1
+const r = handoffRadius(ra, rb, k, pointsA.length, pointsB.length);
+```
+
 ## Yönetilmiş örneği yeniden üret
 
 ![İkinci Hayat: kırık konturdan tamamlanan şekle yönetilmiş film](media/second-life-directed.gif)
@@ -196,7 +220,7 @@ Aynı nokta ve çizgi dili içinde farklı ağırlık merkezleri, tipografi oran
 - Her sahne aynı yerleşime, yay eğrisine veya geçişe zorlanmaz.
 - Kapanış, yeni bir gösteriden önce gerçek sonucu açıkça okutmaya ayrılır.
 
-[Skill talimatları](skills/minimal-video-presentation/SKILL.md) · [Film yönetimi](skills/minimal-video-presentation/references/film-direction.md) · [Art direction](skills/minimal-video-presentation/references/art-direction.md) · [Counter ve tepki](skills/minimal-video-presentation/references/counters-and-response.md) · [Veri sözleşmesi](skills/minimal-video-presentation/references/data-contract.md) · [Hareket mühendisliği](skills/minimal-video-presentation/references/motion-engineering.md) · [Render ve inceleme](skills/minimal-video-presentation/references/render-and-review.md)
+[Skill talimatları](skills/minimal-video-presentation/SKILL.md) · [Film yönetimi](skills/minimal-video-presentation/references/film-direction.md) · [Art direction](skills/minimal-video-presentation/references/art-direction.md) · [Kesintisiz geçiş](skills/minimal-video-presentation/references/seam-choreography.md) · [Counter ve tepki](skills/minimal-video-presentation/references/counters-and-response.md) · [Veri sözleşmesi](skills/minimal-video-presentation/references/data-contract.md) · [Hareket mühendisliği](skills/minimal-video-presentation/references/motion-engineering.md) · [Render ve inceleme](skills/minimal-video-presentation/references/render-and-review.md)
 
 ## Kontroller ve katkı
 
@@ -210,9 +234,13 @@ pnpm --dir skills/minimal-video-presentation/assets/project build:directed
 pnpm --dir skills/minimal-video-presentation/assets/project review:directed
 pnpm --dir skills/minimal-video-presentation/assets/project build:ai
 pnpm --dir skills/minimal-video-presentation/assets/project review:ai
+pnpm --dir skills/minimal-video-presentation/assets/project build:take
+pnpm --dir skills/minimal-video-presentation/assets/project review:take
 ```
 
 Depo kontrolü reçete kimliklerini, dosya bağlantılarını ve JavaScript sözdizimini doğrular. Tip kontrolü veri doğrulayıcılarını, counter yardımcısını ve AI hareket modüllerini kapsar. Counter testleri işaretli değerleri, kesirleri, artış/azalışı, uç değerleri ve geçersiz girdileri içerir. AI incelemesi alan–counter ve çizgi–oran ilişkilerini, 34 karede metin sınırlarını ve 12 geri-ileri aramayı kontrol eder. Tarayıcı smoke testi altı başlangıç veri kümesinde sınır durumlarını, kare sırasından bağımsızlığı ve konumların kadrajda kalmasını denetler; inceleme için 24 kare üretir. Görsel kalite ayrıca bu karelerde ve oynatılan videoda değerlendirilmelidir.
+
+Kesintisiz akış kontrolü 27 karede metin sınırlarını ve 14 geri-ileri aramayı denetler; testleri yolların uçlarını, nokta sayılarını ve sahne sınırlarında sıçrama olmadığını doğrular.
 
 Yönetilmiş örneğin kontrolü 35 kare, 12 geri-ileri arama ve iki konum/hız devamlılığı kontrolü içerir. İsteğe bağlı [video inceleme aracı](skills/minimal-video-presentation/scripts/audit-video.py) Python ve `opencv-python` ile kodlanmış videoda hareketsiz aralıkları ölçer. Normal üretim için Python gerekmez; bu ölçümler yaratıcı kararın yerine geçmez.
 

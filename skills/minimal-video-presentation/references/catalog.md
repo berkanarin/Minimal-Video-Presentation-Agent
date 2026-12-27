@@ -1,6 +1,6 @@
 # Sahne ve hareket havuzu
 
-132 tasarım reçetesi. Bunlar seçme ve kodlama rehberidir; hazır çalışan 132 şablon iddiası değildir. Çalıştırılabilir örnek ayrı olarak `assets/project` içindedir.
+142 tasarım reçetesi. Bunlar seçme ve kodlama rehberidir; hazır çalışan 142 şablon iddiası değildir. Çalıştırılabilir örnek ayrı olarak `assets/project` içindedir.
 
 Arama: `node scripts/catalog.mjs --family physics` veya `node scripts/catalog.mjs --query belirsizlik`. Tek reçete: `--id mass-balanced-merge`. Aşağıdaki linklerden yalnız brief ile ilgili olanları oku.
 
@@ -198,3 +198,20 @@ Kamerayı sadece bir ayrıntıyı anlamayı kolaylaştırdığında seç. Genel 
 | [Sakin ayrıntı kamerası](recipes/soft-camera-detail.md) | Genel görünüm içindeki gerçek ayrıntı |
 | [Genel ve ayrıntı birlikte](recipes/two-scale-context.md) | Büyük veri içinde seçilmiş alt küme |
 | [Çizgisel kutu](recipes/wireframe-box.md) | Kapsam veya çok yönlü düşünce |
+
+## Kesintisiz geçiş (10)
+
+Bir sahnenin noktaları sonraki sahnenin noktaları olur; ekran boşalmaz ve kesme olmaz. Komşu geçişlerde farklı yol seç. Metin geçiş başlamadan çıkar, yeni şekil yerine oturunca girer. Yöntem ve kod: [geçiş rehberi](seam-choreography.md).
+
+| Reçete | Uygun anlatı/veri |
+| --- | --- |
+| [Ufka çöküp açılan alan](recipes/collapse-to-horizon.md) | Birbirinden bağımsız iki ölçüm arasında kısa nefes |
+| [Rüzgârla taşınan alan](recipes/drifting-lift.md) | Dar bir ayrıntıdan geniş alana geçiş |
+| [Düşüp yeniden kurulan şekil](recipes/fall-and-rebuild.md) | Bitmiş bir fikirden büyüme veya üretim fikrine geçiş |
+| [Filmi taşıyan öncü nokta](recipes/guide-dot-continuity.md) | Çok bölümlü ve her bölümü farklı şekilli film |
+| [Öncü noktadan geçen kalabalık](recipes/guide-funnel.md) | Tek bir ana fikirden topluluğa veya tersine geçiş |
+| [Birçok yerden yanan alan](recipes/multi-origin-ignition.md) | Merkezi olmayan yaygınlık veya ortak katılım |
+| [Tam tur atan devir](recipes/spiral-handoff.md) | Dairesel iki şekil arasında devamlılık |
+| [Kalabalıktan işarete](recipes/swarm-to-mark.md) | Bütün parçaların tek sonuç veya logo olduğu kapanış |
+| [Simgeden çerçeveye](recipes/symbol-to-frame.md) | Konusu bir nesneyle anlatılabilen tek ana sayı |
+| [Yazıya yer açan zemin](recipes/text-safe-ground.md) | Sade zeminde uzun okuma anları |

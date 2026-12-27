@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "recipeCount": 132,
+  "recipeCount": 142,
   "statusMeaning": "Design recipes require implementation and visual review; they are not pre-rendered templates.",
   "recipes": [
     {
@@ -184,6 +184,19 @@
       "variants": "Toplulaştırılmış akışı ayrı şeritlerle gösterme",
       "status": "design-recipe",
       "reference": "references/recipes/cohort-migration.md"
+    },
+    {
+      "id": "collapse-to-horizon",
+      "family": "seams",
+      "title": "Ufka çöküp açılan alan",
+      "dataFit": "Birbirinden bağımsız iki ölçüm arasında kısa nefes",
+      "entry": "Bütün noktalar aynı yatay çizgide toplanır",
+      "read": "Çizgi yalnız geçişte görünür; okuma bir sonraki şekil kurulunca başlar",
+      "exit": "Çizgi açılırken yeni şekil iki yana doğru yükselir",
+      "risk": "Çizgi bir zaman ekseni veya ortak değer sanılmamalı",
+      "variants": "Dikey çöküş, metnin alt çizgisine çöküş",
+      "status": "design-recipe",
+      "reference": "references/recipes/collapse-to-horizon.md"
     },
     {
       "id": "comet-loop",
@@ -498,6 +511,19 @@
       "reference": "references/recipes/dotted-support-ribbon.md"
     },
     {
+      "id": "drifting-lift",
+      "family": "seams",
+      "title": "Rüzgârla taşınan alan",
+      "dataFit": "Dar bir ayrıntıdan geniş alana geçiş",
+      "entry": "Noktalar kalkarken yana ve yukarı savrulur",
+      "read": "Alan yerleşince seyrek ve sakin durur",
+      "exit": "Yeni düzen aynı yönden gelerek tamamlanır",
+      "risk": "Savrulmayı metnin üzerinden geçirme",
+      "variants": "Ters yön, daha kısa yükseliş",
+      "status": "design-recipe",
+      "reference": "references/recipes/drifting-lift.md"
+    },
+    {
       "id": "edge-to-field",
       "family": "particles",
       "title": "Kenardan alana dağılım",
@@ -535,6 +561,19 @@
       "variants": "Düşük genlikli tek darbe",
       "status": "design-recipe",
       "reference": "references/recipes/elastic-rope-settle.md"
+    },
+    {
+      "id": "fall-and-rebuild",
+      "family": "seams",
+      "title": "Düşüp yeniden kurulan şekil",
+      "dataFit": "Bitmiş bir fikirden büyüme veya üretim fikrine geçiş",
+      "entry": "Noktalar farklı anlarda bırakılır ve tabana iner",
+      "read": "Tabandaki kısa toplanma görülür; metin henüz gelmez",
+      "exit": "Noktalar tabandan hafif aşarak yeni yerlerine çıkar",
+      "risk": "Düşüşü kayıp veya azalma verisi gibi gösterme",
+      "variants": "Tabanı yeni grafiğin sıfır çizgisi yapma",
+      "status": "design-recipe",
+      "reference": "references/recipes/fall-and-rebuild.md"
     },
     {
       "id": "fall-collide-coalesce",
@@ -665,6 +704,32 @@
       "variants": "Boyut filtresi yerine tanımlı kategori filtresi",
       "status": "design-recipe",
       "reference": "references/recipes/granular-sieve.md"
+    },
+    {
+      "id": "guide-dot-continuity",
+      "family": "seams",
+      "title": "Filmi taşıyan öncü nokta",
+      "dataFit": "Çok bölümlü ve her bölümü farklı şekilli film",
+      "entry": "Öncü nokta ilk karede tek başına görünür",
+      "read": "Her sahnede şeklin bir parçası olur, metne girmez",
+      "exit": "Sahne değişirken kesilmeden sonraki şekle uçar",
+      "risk": "Yolun ucunda ışınlanma; uçta geri dönmeli",
+      "variants": "Saat ibresinin ucu, dalganın tepesi, halkanın gezgini",
+      "status": "design-recipe",
+      "reference": "references/recipes/guide-dot-continuity.md"
+    },
+    {
+      "id": "guide-funnel",
+      "family": "seams",
+      "title": "Öncü noktadan geçen kalabalık",
+      "dataFit": "Tek bir ana fikirden topluluğa veya tersine geçiş",
+      "entry": "Noktalar sıra sıra öncü noktanın içine girer",
+      "read": "Tek nokta kısa bir an yalnız kalır",
+      "exit": "Yeni şekil aynı noktanın içinden açılır",
+      "risk": "Farklı sayılar arasında ortada siyah leke oluşturma",
+      "variants": "Öncü nokta geçiş boyunca hareket edebilir",
+      "status": "design-recipe",
+      "reference": "references/recipes/guide-funnel.md"
     },
     {
       "id": "guided-growth-line",
@@ -886,6 +951,19 @@
       "variants": "Aynı çaplı tüm diskler",
       "status": "design-recipe",
       "reference": "references/recipes/mixed-particle-ring.md"
+    },
+    {
+      "id": "multi-origin-ignition",
+      "family": "seams",
+      "title": "Birçok yerden yanan alan",
+      "dataFit": "Merkezi olmayan yaygınlık veya ortak katılım",
+      "entry": "Alan sönük kurulur; uzak birkaç nokta aynı anda yanar",
+      "read": "Yanan bölgeler büyüyüp birbirine değerek alanı doldurur",
+      "exit": "Tam dolan alan tek nabız verir ve kalkar",
+      "risk": "Tek kaynak veya merkez izlenimi verme; seçilen yerler veri değilse söyle",
+      "variants": "Harita, ızgara, topluluk; her vuruşta farklı köşeler",
+      "status": "design-recipe",
+      "reference": "references/recipes/multi-origin-ignition.md"
     },
     {
       "id": "negative-space-orbit",
@@ -1447,6 +1525,19 @@
       "reference": "references/recipes/solid-outline-balance.md"
     },
     {
+      "id": "spiral-handoff",
+      "family": "seams",
+      "title": "Tam tur atan devir",
+      "dataFit": "Dairesel iki şekil arasında devamlılık",
+      "entry": "Noktalar merkez çevresinde açılarına göre eşleşir",
+      "read": "Dönüş sürerken metin bulunmaz; yeni halka durunca okunur",
+      "exit": "Tur yeni şeklin üzerinde yavaşlayarak biter",
+      "risk": "Eşleşmeyi gerçek kişi veya kayıt yolculuğu diye sunma",
+      "variants": "Yarım tur, içe daralan tur",
+      "status": "design-recipe",
+      "reference": "references/recipes/spiral-handoff.md"
+    },
+    {
       "id": "spoke-network",
       "family": "networks",
       "title": "İnce kollu ağ",
@@ -1525,6 +1616,32 @@
       "reference": "references/recipes/stepped-narrative.md"
     },
     {
+      "id": "swarm-to-mark",
+      "family": "seams",
+      "title": "Kalabalıktan işarete",
+      "dataFit": "Bütün parçaların tek sonuç veya logo olduğu kapanış",
+      "entry": "Alanın her yerindeki noktalar farklı anlarda kalkar",
+      "read": "Eğik bir halka gibi bir tur döner",
+      "exit": "Soldan sağa işaretin veya toplam sayının içine yerleşir",
+      "risk": "Logoyu bozma: noktalar yerleşince özgün dosyayı göster",
+      "variants": "Toplam sayı, tek sözcük, logo",
+      "status": "design-recipe",
+      "reference": "references/recipes/swarm-to-mark.md"
+    },
+    {
+      "id": "symbol-to-frame",
+      "family": "seams",
+      "title": "Simgeden çerçeveye",
+      "dataFit": "Konusu bir nesneyle anlatılabilen tek ana sayı",
+      "entry": "Noktalar önce konuyu anlatan simgeyi kurar",
+      "read": "Simge açılıp sayının çevresinde çerçeve olur",
+      "exit": "Çerçeve bir sonraki şekle dağılır",
+      "risk": "Sayı simge açılmadan gelirse ikisi de okunmaz",
+      "variants": "Kapsülün ayrılması, tabağın genişlemesi, kalkanın içinin boşalması",
+      "status": "design-recipe",
+      "reference": "references/recipes/symbol-to-frame.md"
+    },
+    {
       "id": "takeaway-lockup",
       "family": "typography",
       "title": "Sonucu taşıyan kapanış",
@@ -1536,6 +1653,19 @@
       "variants": "Büyük sayı ve küçük cümle, iki satır ağır hafif",
       "status": "design-recipe",
       "reference": "references/recipes/takeaway-lockup.md"
+    },
+    {
+      "id": "text-safe-ground",
+      "family": "seams",
+      "title": "Yazıya yer açan zemin",
+      "dataFit": "Sade zeminde uzun okuma anları",
+      "entry": "Soluk nokta ızgarası yavaşça kayar",
+      "read": "Metin kutusunun içinde hiç zemin noktası kalmaz",
+      "exit": "Izgara yeni sahnede de sürer",
+      "risk": "Harfe yakın nokta Türkçe harflerde aksan gibi okunur",
+      "variants": "Yalnız öncü nokta çevresinde belirginleşen ızgara",
+      "status": "design-recipe",
+      "reference": "references/recipes/text-safe-ground.md"
     },
     {
       "id": "thin-box-stack",

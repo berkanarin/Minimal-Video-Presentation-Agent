@@ -1,0 +1,13 @@
+{
+  "title": "Bir atölyenin yılı",
+  "unit": "KAYIT",
+  "source": "Kurgusal örnek veri",
+  "closing": "Hepsi aynı yılın kaydı.",
+  "groups": [
+    { "id": "workshops", "label": "Atölyeler", "value": 360 },
+    { "id": "talks", "label": "Söyleşiler", "value": 148 },
+    { "id": "evening", "label": "Akşam kursları", "value": 128 },
+    { "id": "projects", "label": "Ortak projeler", "value": 488 },
+    { "id": "showcase", "label": "Yıl sonu sergisi", "value": 64 }
+  ]
+}
