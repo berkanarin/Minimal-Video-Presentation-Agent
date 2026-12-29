@@ -4,8 +4,8 @@
 //   node ft.mjs preview <project>                  live player in your browser (space, ←/→, b)
 //   node ft.mjs stills <project> <f,f,f|t1s,t2s>   PNG stills at frames (or seconds with an "s" suffix)
 //   node ft.mjs sheet <project> [count]            evenly spaced stills tiled into out/sheet.png
-//   node ft.mjs render <project>                   out/<name>.mp4 (muxes out/audio.wav if present)
-// options: --lang xx  --sub N (motion-blur subframes)  --crf N  --out file.mp4
+//   node ft.mjs render <project>                   out/<name>.mp4 (muxes out/audio.wav if present) and a 720p phone copy
+// options: --lang xx  --sub N (motion-blur subframes)  --crf N  --out file.mp4  --jobs N (parallel browsers)  --no-phone
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -67,17 +67,24 @@ async function headless() {
   if (!chrome) die('Chrome/Chromium/Edge not found — set CHROME_PATH to its executable');
   let puppeteer;
   try { puppeteer = (await import('puppeteer-core')).default; } catch { die('run `pnpm install` first'); }
-  const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--force-device-scale-factor=1', '--disable-gpu', '--enable-unsafe-swiftshader'] });
-  const page = await browser.newPage();
-  await page.setViewport({ width: cfg.width, height: cfg.height });
-  page.on('pageerror', e => console.error('[scene error]', e.message));
-  page.on('console', m => { if (['error', 'warning'].includes(m.type())) console.error(`[scene ${m.type()}]`, m.text()); });
-  await page.goto(pageUrl('&render=1'));
-  await page.waitForFunction('window.__ready || window.__error', { timeout: 60000 });
-  const err = await page.evaluate(() => window.__error);
-  if (err) { await browser.close(); server.close(); die(err); }
   const SUB = Number(opt('sub', cfg.subframes ?? 6));
-  const grab = async f => Buffer.from(await page.evaluate((f, S) => { renderFrame(f, S); return document.getElementById('c').toDataURL('image/png').split(',')[1]; }, f, SUB), 'base64');
+  // Chrome refuses its sandbox when run as root, as in most containers.
+  const args = ['--force-device-scale-factor=1', '--disable-gpu', '--enable-unsafe-swiftshader', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : [])];
+  const open = async () => {
+    const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args });
+    try {
+      const page = await browser.newPage();
+      await page.setViewport({ width: cfg.width, height: cfg.height });
+      page.on('pageerror', e => console.error('[scene error]', e.message));
+      page.on('console', m => { if (['error', 'warning'].includes(m.type())) console.error(`[scene ${m.type()}]`, m.text()); });
+      await page.goto(pageUrl('&render=1'));
+      await page.waitForFunction('window.__ready || window.__error', { timeout: 60000 });
+      const err = await page.evaluate(() => window.__error);
+      if (err) throw new Error(err);
+      return { browser, grab: async f => Buffer.from(await page.evaluate((f, S) => { renderFrame(f, S); return document.getElementById('c').toDataURL('image/png').split(',')[1]; }, f, SUB), 'base64') };
+    } catch (e) { await browser.close(); throw e; }
+  };
+  const { browser, grab } = await open().catch(e => { server.close(); die(e.message); });
 
   if (cmd === 'stills' || cmd === 'sheet') {
     let frames;
@@ -115,29 +122,51 @@ async function headless() {
     const wav = path.join(OUT, cfg.audio ?? 'audio.wav');
     const hasAudio = fs.existsSync(wav);
     if (!hasAudio) console.log(`  (no ${path.relative(ROOT, wav)} — rendering silent; run pnpm sound for the starter audio)`);
-    const ff = spawn('ffmpeg', [
-      '-y', '-loglevel', 'error',
-      '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
-      ...(hasAudio ? ['-i', wav] : []),
-      '-vf', 'format=yuv420p',
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', String(opt('crf', 16)), '-maxrate', '24M', '-bufsize', '48M', '-profile:v', 'high',
-      '-g', String(FPS), '-r', String(FPS),
-      ...(hasAudio ? ['-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-shortest'] : ['-an']),
-      '-movflags', '+faststart', outFile,
-    ], { stdio: ['pipe', 'inherit', 'inherit'] });
-    ff.on('error', () => die('ffmpeg not found on PATH'));
-    const t0 = Date.now();
-    for (let f = 0; f < FRAMES; f++) {
-      const buf = await grab(f);
-      if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
-      if (f % FPS === 0) process.stdout.write(`\r  frame ${f}/${FRAMES}  ${((Date.now() - t0) / 1000).toFixed(0)}s   `);
+    // Every frame depends only on time, so separate browsers can render separate stretches. Each stretch starts
+    // on a keyframe and all share one encoder setup, so they join without re-encoding.
+    const jobs = Math.max(1, Math.floor(Number(opt('jobs', Math.min(6, os.cpus().length - 1)))) || 1);
+    const size = FPS * 2, parts = Array.from({ length: Math.ceil(FRAMES / size) }, (_, i) => [i * size, Math.min(FRAMES, (i + 1) * size)]);
+    const tmp = fs.mkdtempSync(path.join(OUT, 'parts-')), partFile = i => path.join(tmp, `${String(i).padStart(5, '0')}.mp4`);
+    const t0 = Date.now(); let next = 0, done = 0;
+    const encode = async (grab, [from, to], file) => {
+      const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
+        '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(opt('crf', 16)), '-maxrate', '24M', '-bufsize', '48M', '-profile:v', 'high',
+        '-g', String(FPS), '-r', String(FPS), '-an', file], { stdio: ['pipe', 'inherit', 'inherit'] });
+      const closed = new Promise((ok, fail) => { ff.on('error', () => fail(new Error('ffmpeg not found on PATH'))); ff.on('close', code => code === 0 ? ok() : fail(new Error(`ffmpeg exited with ${code}`))); });
+      ff.stdin.on('error', () => {});
+      const write = async () => {
+        for (let f = from; f < to; f++) {
+          if (!ff.stdin.write(await grab(f))) await Promise.race([new Promise(r => ff.stdin.once('drain', r)), closed]);
+          if (++done % FPS === 0) process.stdout.write(`\r  frame ${done}/${FRAMES}  ${((Date.now() - t0) / 1000).toFixed(0)}s   `);
+        }
+        ff.stdin.end();
+      };
+      await Promise.all([write(), closed]);
+    };
+    const worker = async session => { try { while (next < parts.length) { const i = next++; await encode(session.grab, parts[i], partFile(i)); } } catch (e) { next = parts.length; throw e; } finally { await session.browser.close(); } };
+    try {
+      const extra = Array.from({ length: Math.min(jobs, parts.length) - 1 }, () => open().then(worker));
+      const results = await Promise.allSettled([worker({ browser, grab }), ...extra]);
+      const failed = results.find(r => r.status === 'rejected'); if (failed) throw failed.reason;
+      const list = path.join(tmp, 'list.txt'); fs.writeFileSync(list, parts.map((_, i) => `file '${path.basename(partFile(i))}'`).join('\n'));
+      ffmpeg(['-f', 'concat', '-i', list, ...(hasAudio ? ['-i', wav, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-t', String(FRAMES / FPS)] : []), '-c:v', 'copy', '-movflags', '+faststart', outFile]);
+    } catch (e) { server.close(); fs.rmSync(tmp, { recursive: true, force: true }); die(e.message); }
+    fs.rmSync(tmp, { recursive: true, force: true });
+    const report = file => console.log(`  → ${path.relative(ROOT, file)}  (${(fs.statSync(file).size / 1e6).toFixed(1)} MB)`);
+    process.stdout.write('\n'); report(outFile);
+    if (!rest.includes('--no-phone')) {
+      const phone = outFile.replace(/(\.\w+)?$/, '-phone$1'), short = Math.min(720, cfg.width, cfg.height);
+      ffmpeg(['-i', outFile, '-vf', cfg.width >= cfg.height ? `scale=-2:${short}:flags=lanczos` : `scale=${short}:-2:flags=lanczos`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '2M', '-bufsize', '4M', '-pix_fmt', 'yuv420p', ...(hasAudio ? ['-c:a', 'aac', '-b:a', '128k'] : ['-an']), '-movflags', '+faststart', phone]);
+      report(phone);
     }
-    ff.stdin.end();
-    await new Promise((resolve, reject) => ff.on('close', code => code === 0 ? resolve() : reject(new Error(`ffmpeg exited with ${code}`))));
-    console.log(`\n  → ${path.relative(ROOT, outFile)}  (${(fs.statSync(outFile).size / 1e6).toFixed(1)} MB)`);
   } else die(`unknown command: ${cmd}`);
   await browser.close();
   server.close();
+}
+
+function ffmpeg(args) {
+  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...args], { stdio: 'inherit' });
+  if (r.error || r.status !== 0) throw new Error(r.error ? 'ffmpeg not found on PATH' : `ffmpeg exited with ${r.status}`);
 }
 
 function findChrome() {

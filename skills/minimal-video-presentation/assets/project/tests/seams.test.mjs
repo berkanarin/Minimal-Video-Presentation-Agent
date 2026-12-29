@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
-import {ROUTES,travel,pairActors,byAngle,handoffRadius,latticeFill,litAt,ripple,swarm,seedOf} from '../lib/seams.mjs';
+import {ROUTES,travel,pairActors,byAngle,handoffRadius,latticeFill,litAt,ripple,swarm,seedOf,dive,coverRadius} from '../lib/seams.mjs';
 import {validateData} from '../examples/continuous-take/model.js';
 import {buildFigures,SITES} from '../examples/continuous-take/figures.js';
 import {createFilm} from '../examples/continuous-take/motion.js';
@@ -54,4 +54,9 @@ test('the film accepts other valid counts and rejects unsupported ones',()=>{
  const other=structuredClone(raw);[24,900,31,250,57].forEach((v,i)=>{other.groups[i].value=v;});const d=validateData(other),f=createFilm(buildFigures(d.groups.map(g=>g.value),d.total,block));
  for(let t=0;t<DURATION;t+=.4)assert.ok(f.poseAt(t).dots.every(z=>Number.isFinite(z.x)&&Number.isFinite(z.y)));
  for(const change of [x=>x.groups.pop(),x=>x.groups[0].value=12.5,x=>x.groups[0].value=5000,x=>x.groups[1].id='other',x=>x.title=''])assert.throws(()=>{const x=structuredClone(raw);change(x);validateData(x);});
+});
+test('a dive starts as the guide dot, only grows, and covers every corner',()=>{
+ for(const c of [[960,540],[120,900],[1900,20]]){const R=coverRadius(c);for(const p of [[0,0],[1920,0],[0,1080],[1920,1080]])assert.ok(R>Math.hypot(p[0]-c[0],p[1]-c[1]));
+  assert.equal(dive(0,18,R),18);assert.equal(dive(1,18,R),R);let last=18;for(let k=0;k<=1;k+=.02){const r=dive(k,18,R);assert.ok(r>=last-1e-9);last=r;}}
+ assert.throws(()=>dive(.5,0,100));
 });

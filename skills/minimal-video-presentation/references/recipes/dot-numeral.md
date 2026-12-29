@@ -8,11 +8,11 @@
 | --- | --- |
 | Giriş | Aynı kimlikli noktalar sayı siluetine yerleşir. |
 | Okuma | Kesin sayı ayrıca düz yazıyla da görünür. |
-| Çıkış | Noktalar başka semantik düzene taşınır. |
+| Çıkış | Düz rakam yerinde kalır; noktalar ondan ayrılıp konunun simgesini kurar. |
 
 **Uygulama:** [Hareket mühendisliği](../motion-engineering.md) ile aktörleri kur; [tipografi ve okuma zamanını](../art-direction.md) brief için ayarla.
 
-**Çeşitlendirme:** Nokta yerine çizgisel rakam desteği. Yerleşimi komşu sahneyle karşılaştır: aynı ağırlık merkezi ve giriş yönünü gerekçesiz tekrarlama. Kamerayı veya morphu mecburi geçişe dönüştürme.
+**Çeşitlendirme:** Önce sayı sonra şekil, noktaların soldan sağa sırayla ayrılması, çizgisel rakam desteği. Yerleşimi komşu sahneyle karşılaştır: aynı ağırlık merkezi ve giriş yönünü gerekçesiz tekrarlama. Kamerayı veya morphu mecburi geçişe dönüştürme.
 
 **Kaçın:** Siluetteki nokta adedi ile toplam eşleşmiyorsa açıklama zorunlu.
 

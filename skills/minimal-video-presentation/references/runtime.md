@@ -39,6 +39,8 @@ node ft.mjs new another-presentation
 
 `new` copies the current starter into a new lowercase-slug example folder. It does not overwrite an existing folder. Its data, model, scene, fonts and project travel together. The package-level `build`, `sound` and convenience scripts still target the original `examples/presentation`; adapt them or use explicit file paths when working in another example.
 
+`render` runs several browsers at once (`--jobs N`, by default one fewer than the CPU cores, at most six) and joins their stretches without re-encoding. This relies on scenes depending on time alone. Lower `--jobs` if memory is short. Each render also writes a 720p `-phone.mp4` for viewing and sharing on a phone; `--no-phone` skips it.
+
 Output lives under `examples/presentation/out/`. `stills` replaces its own `out/stills` directory; save review frames elsewhere before running it again. Relative `--out` video filenames are resolved under the project's `out/`. MP4 uses H.264/yuv420p; choose even dimensions. An existing `out/audio.wav` is muxed automatically. Remove or regenerate stale audio after timing edits. No audio is required.
 
 ## Prerequisites and diagnostics
@@ -61,4 +63,14 @@ This directed example uses exactly three positive category counts, total at most
 
 The reference compares two chronological, positive model sizes in billions at a shared benchmark threshold. It is directed for that two-model story, not an automatic renderer for any pair of measurements. `lib/counters.mjs` supplies reusable time-pure count and positive-ratio clocks; the custom scene owns its units, layout, text, force directions and reading windows. Adapt these together for new data.
 
-`examples/continuous-take` is a separate 27-second fictional film in which the same dots pass through every scene. It accepts five fixed groups of 24–900 whole records in one shared unit. Run `pnpm build:take`, `pnpm sound:take`, `pnpm review:take`, `pnpm preview:take` and `pnpm render:take`. `timeline.js` holds the acts, routes and cues; `figures.js` holds one figure per act; `motion.js` joins them. The reusable part is `lib/seams.mjs`.
+`examples/continuous-take` is a separate 27-second fictional film in which the same dots pass through every scene. It accepts five fixed groups of 24–900 whole records in one shared unit. Run `pnpm build:take`, `pnpm sound:take`, `pnpm review:take`, `pnpm preview:take` and `pnpm render:take`. `timeline.js` holds the acts, routes and cues; `figures.js` holds one figure per act; `motion.js` joins them. The reusable parts are `lib/seams.mjs` and `lib/take.mjs`, which turns any set of figures and a timeline into one pose function.
+
+`examples/shared-year` is a separate 32-second fictional film that applies the directing guidance end to end: a hook, section lines spoken to the viewer, two measures in turn, a number that becomes its figure, a dark peak entered through the guide dot, a total built by named parts, and an affirmative close around a complete mark. Run `pnpm build:year`, `pnpm sound:year`, `pnpm review:year`, `pnpm preview:year` and `pnpm render:year`. Its data contract requires the parts to add up to the stated total. `scripts/review-take.mjs <folder>` works for any film whose `timeline.js` exports the same names.
+
+## Fit a music track
+
+```text
+node scripts/music.mjs examples/my-film path/to/track.mp3 --bpm 142 --offset 0.028 --effects out/audio-effects.wav
+```
+
+The opening and the ending of the track are kept; whole bars are removed or repeated in between, so the beat stays on the grid. `--offset` is the first downbeat in seconds. `--cut-bar` moves the join; choose it by ear, ideally at a phrase boundary. A film length of whole bars lets the track's last hit land with the film's last event. The result is `out/audio.wav`, which `render` picks up. Tempo is not detected: measure it or ask. The tool does not check rights to the music.

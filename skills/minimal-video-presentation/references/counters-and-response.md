@@ -28,6 +28,18 @@ When the motion encodes a quantity, compute the counter and geometry from one va
 
 In the AI example, the contraction counter follows summed dot areas and the comparison counter drives the reciprocal rail. The 540 dots are disclosed schematic actors. The factual measurements are 540 and 3.8 billion parameters; the final ratio is a rounded derivation. Read its `motion.js` for coupling, and redesign its layout and timings for new data.
 
+## When contributors make the total
+
+A total with named parts can be built by them: each name travels into the number, the number jumps by that part's share and gives a small impulse, and the last arrival lands on the exact total. This shows that many made it without a wall of sub-values. Use `accumulate(t,values,{start,gap,travel})` from `lib/counters.mjs`; it returns the value, the number of arrivals and the time since the last one, so number, surrounding geometry and sound share one clock.
+
+- Use it only when the parts are complete, share the unit and do not overlap. Their sum must equal the stated total; if it does not, resolve the source first.
+- Shorten the gaps as it goes, or keep them under about 0.3 s. Names are glimpsed, not studied; if each must be read, use a chart.
+- Bring names from both sides at a legible size and fade them just before they reach the digits. Give the finished total its own quiet hold.
+
+## Two measures of one subject
+
+Show them one after the other, not side by side: the first number, unit and hold; then it leaves as the second takes its place under the same title. Let the figure change state between them, so the second number has a cause on screen. Start the second counter from its own baseline. Counting from the first value into the second would connect two different units.
+
 ## A motion phrase, not a fixed effect chain
 
 Identify the change being explained, then choose only the useful phases: preparation, force/travel, response, settlement, read. These phases can overlap, shorten, disappear or occur in a different form. One shared object can carry meaning across adjacent shots. Independent claims can cut cleanly. Do not force continuity where the source supplies no real identity or relationship.

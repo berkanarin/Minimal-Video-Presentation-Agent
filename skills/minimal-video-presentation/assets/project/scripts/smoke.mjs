@@ -11,7 +11,7 @@ const server=http.createServer((req,res)=>{
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
 let browser;
 try{
- browser=await puppeteer.launch({executablePath:chrome,headless:true,args:['--disable-gpu','--force-device-scale-factor=1']});
+ browser=await puppeteer.launch({executablePath:chrome,headless:true,args:['--disable-gpu','--force-device-scale-factor=1',...(process.getuid?.()===0?['--no-sandbox']:[])]});
  const original=JSON.parse(fs.readFileSync(path.join(root,'examples/presentation/data.json'),'utf8'));
  const cases=[original,...[[1,0],[23,34,27,18],[0,12,24,16,27,19],[599,1],[0,1,0,0,0,0]].map(values=>({...original,categories:values.map((value,i)=>({id:'group-'+i,label:i===0?'Araştırma ve geliştirme süreci':'Çalışma alanı '+(i+1),value}))}))];
  const report=[];

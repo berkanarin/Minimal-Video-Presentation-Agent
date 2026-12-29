@@ -12,7 +12,7 @@
 
 **Uygulama:** [Hareket mühendisliği](../motion-engineering.md) ile aktörleri kur; [tipografi ve okuma zamanını](../art-direction.md) brief için ayarla.
 
-**Çeşitlendirme:** Satırdan sütuna, iki gruba açılma. Yerleşimi komşu sahneyle karşılaştır: aynı ağırlık merkezi ve giriş yönünü gerekçesiz tekrarlama. Kamerayı veya morphu mecburi geçişe dönüştürme.
+**Çeşitlendirme:** Açılış kancası: tek nokta ve kısa bir cümle, ardından çevresindeki kalabalık; satırdan sütuna, iki gruba açılma. Yerleşimi komşu sahneyle karşılaştır: aynı ağırlık merkezi ve giriş yönünü gerekçesiz tekrarlama. Kamerayı veya morphu mecburi geçişe dönüştürme.
 
 **Kaçın:** Kopyalanan noktalarda gerçek sayı korunmalı.
 

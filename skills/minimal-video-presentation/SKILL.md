@@ -15,13 +15,13 @@ Maintain one compact planning document: `treatment.md` for a directed film, or t
 
 ## Direct, select, compose
 
-For a new multi-scene film, read [film-direction.md](references/film-direction.md) before picking recipes. Record the chosen concept, visual rule, energy arc and picture/copy exchange in the plan. A list of varied scenes is not yet a film. On a revision, identify the weakest passage and its narrative job before adding techniques.
+For a new multi-scene film, read [film-direction.md](references/film-direction.md) before picking recipes. Record who is watching, what the material means to them, the chosen concept, visual rule, energy arc, the opening hook with its matching ending, and the picture/copy exchange in the plan. A list of varied scenes is not yet a film. On a revision, identify the weakest passage and its narrative job before adding techniques.
 
 Read [art-direction.md](references/art-direction.md) for typography, scale, density, rhythm and ending. Search [the scene library](references/catalog.md), or run `node <skill-dir>/scripts/catalog.mjs --query <term>`; read only the 2–5 recipes relevant to the current brief. The **142 recipes are design guidance, not 142 executable templates**.
 
 Select by meaning first, then vary composition and physical behavior. A concise film can pair a generous number, an area-preserving split, a stem chart and a quiet typographic ending. Longer or different briefs need different choices. Do not impose a fixed number of scenes, constant left-copy/right-graphic layout, a compulsory camera tour, morph on every cut, or the same spring on all actors.
 
-For three or more consecutive facts, or a revision described as disconnected, abrupt or repetitive, read [seam-choreography.md](references/seam-choreography.md). It covers dots that travel from one figure into the next, distinct verbs per scene, and a finale without a number wall.
+For three or more consecutive facts, or a revision described as disconnected, abrupt or repetitive, read [seam-choreography.md](references/seam-choreography.md). It covers dots that travel from one figure into the next, distinct verbs per scene, a ground change through the guide dot, and a finale without a number wall.
 
 Typography animates within its own block. Letters may stagger, separate and reassemble there; important words do not become chart particles. After the final letter settles, hold the complete message long enough to read. Data geometry and text are independent layers.
 
@@ -47,6 +47,6 @@ The initial renderer supports **2–6 nonnegative integer categories, total 1–
 
 ## Review and deliver
 
-Read [render-and-review.md](references/render-and-review.md). Validate the data, run the project checks, render stills at phase boundaries, inspect normal-speed motion and export the MP4. Derive sound events from the image's shared timeline or physics where possible. Optional minimal sound accents events; it does not fill every pause. A successful render does not establish design quality. Revise the actual frames before delivery. For an improvement request, compare against the previous render and record a reasoned creative decision separately from automated checks.
+Read [render-and-review.md](references/render-and-review.md). Validate the data, run the project checks, render stills at phase boundaries, inspect normal-speed motion and export the MP4. Derive sound events from the image's shared timeline or physics where possible. When the user supplies music, set the beat of the timeline from its tempo and fit it with `scripts/music.mjs`; use only music they may publish. Optional minimal sound accents events; it does not fill every pause. A successful render does not establish design quality. Revise the actual frames before delivery. For an improvement request, compare against the previous render and record a reasoned creative decision separately from automated checks.
 
 Deliver the editable project, data, storyboard, final MP4, representative stills, and a short account of factual scope and checks actually run. Keep render failures and unimplemented recipes explicit. If the user requested only a plan or analysis, deliver that without claiming an unrendered video exists.

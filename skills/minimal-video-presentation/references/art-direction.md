@@ -40,7 +40,9 @@ Don't connect every scene with a traveling line. Camera and morph are available 
 
 ## Ending
 
-The ending resolves the actual story: one takeaway, one relevant number or mark, clear unit and a source if appropriate. Let the strongest typography finish assembling and hold it. Avoid a last-second plunge, a random falling ball, rapid collapse into a blank frame, or an unrelated call to action. End on a deliberate still or a slow fade to the canvas color.
+The ending resolves the actual story: one takeaway, one relevant number or mark, clear unit and a source if appropriate. Let the strongest typography finish assembling and hold it. Avoid a last-second plunge, a random falling ball, rapid collapse into a blank frame, or an unrelated call to action. End on a deliberate still or a slow fade to the canvas color. For the wording, see [film-direction.md](film-direction.md).
+
+A supplied logo is one object. It arrives complete, from the original file, in its own proportions and colors: do not bring in the symbol before the name, assemble it from dots or redraw it. Put the energy around it instead. The field can gather and open outward at the moment the whole mark appears, then leave clear space. Dots may form a number or a word that is not a trademark.
 
 ## Sound
 

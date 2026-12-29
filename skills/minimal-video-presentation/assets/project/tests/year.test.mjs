@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {latticeFill} from '../lib/seams.mjs';import {createTake} from '../lib/take.mjs';
+import {validateData} from '../examples/shared-year/model.js';import {buildFigures} from '../examples/shared-year/figures.js';
+import {ACTS,LEAD,TAIL,DURATION,BEAT,HANDS,act,events} from '../examples/shared-year/timeline.js';
+const raw=JSON.parse(fs.readFileSync(new URL('../examples/shared-year/data.json',import.meta.url),'utf8')),block=(n,size,x,y)=>latticeFill((a,b)=>Math.abs(a-x)<200&&b>y-size*.7&&b<y,[300,y-size,1620,y+20],n);
+const make=d=>{const f=buildFigures(validateData(d),block);return{f,film:createTake(f,{acts:ACTS,lead:LEAD,tail:TAIL})};},{f,film}=make(raw);
+test('dots stand for the numbers they carry',()=>{for(const[id,n]of [['nights',raw.nights.first.value],['writers',raw.writers.value],['hands',raw.hands.value]])assert.equal(film.poseAt(act(id).from+2).dots.length,n);});
+test('ring and counter share one clock',()=>{for(const t of [1.4,2.2,3.3,4.9,7]){const v=f.hands.clock(t).value;let on=0;for(let i=0;i<f.hands.n;i++)if(f.hands.at(i,t).r>0)on++;assert.ok(Math.abs(on/f.hands.n-v/raw.hands.value)<.02,`${t}`);}});
+test('the total is complete well before its act ends, and the peak is past the middle',()=>{const a=act('hands'),end=a.from+f.hands.clock(0).end;assert.ok(a.to-LEAD-end>1.5);assert.ok(end/DURATION>.5&&end/DURATION<.8);assert.ok(Math.abs(f.hands.clock(0).end-((HANDS.first+(raw.hands.parts.length-1)*HANDS.gap)*BEAT+.2))<1e-9);});
+test('the guide never jumps and every pose is finite',()=>{let p=film.guide(0);for(let t=1/240;t<DURATION;t+=1/240){const q=film.guide(t);assert.ok(Math.hypot(q[0]-p[0],q[1]-p[1])<45,`guide at ${t.toFixed(3)}`);p=q;}for(let t=0;t<DURATION;t+=.17)for(const d of film.poseAt(t).dots)assert.ok([d.x,d.y,d.r,d.a].every(Number.isFinite)&&d.r>=0);assert.ok(events(10).every(e=>e.time>=0&&e.time<DURATION));});
+test('a total that its parts do not support is rejected',()=>{const d=structuredClone(raw);d.hands.parts[0][1]++;assert.throws(()=>validateData(d),/add up to 3641/);const e=structuredClone(raw);e.close.line='';assert.throws(()=>validateData(e));});

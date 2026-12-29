@@ -1,6 +1,6 @@
 {
   "name": "minimal-video-presentation-agent",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -10,7 +10,7 @@
   "packageManager": "pnpm@10.11.0",
   "scripts": {
     "lint": "node scripts/check.mjs",
-    "typecheck": "tsc --noEmit --allowJs --checkJs --target es2022 --module nodenext --moduleResolution nodenext lib/data.mjs lib/counters.mjs lib/seams.mjs examples/ai-scale/model.js examples/ai-scale/motion.js examples/ai-scale/timeline.js examples/continuous-take/model.js examples/continuous-take/timeline.js",
+    "typecheck": "tsc --noEmit --allowJs --checkJs --target es2022 --module nodenext --moduleResolution nodenext lib/data.mjs lib/counters.mjs lib/seams.mjs lib/take.mjs lib/music.mjs examples/ai-scale/model.js examples/ai-scale/motion.js examples/ai-scale/timeline.js examples/continuous-take/model.js examples/continuous-take/timeline.js examples/shared-year/model.js examples/shared-year/timeline.js",
     "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build.mjs",
     "preview": "node ft.mjs preview examples/presentation",
@@ -36,7 +36,13 @@
     "review:take": "node scripts/review-take.mjs",
     "preview:take": "node ft.mjs preview examples/continuous-take --port 5188",
     "stills:take": "node ft.mjs stills examples/continuous-take 2s,5.6s,8.4s,11.4s,15.2s,18.2s,20.6s,23s,26s --sub 1",
-    "render:take": "node ft.mjs render examples/continuous-take --sub 4 --crf 16 --out continuous-take.mp4"
+    "render:take": "node ft.mjs render examples/continuous-take --sub 4 --crf 16 --out continuous-take.mp4",
+    "build:year": "node scripts/build-year.mjs",
+    "sound:year": "node examples/shared-year/audio.mjs && node scripts/music.mjs examples/shared-year examples/shared-year/out/track.wav --bpm 120 --effects out/audio-effects.wav",
+    "review:year": "node scripts/review-take.mjs examples/shared-year",
+    "preview:year": "node ft.mjs preview examples/shared-year --port 5190",
+    "stills:year": "node ft.mjs stills examples/shared-year 1.5s,3.4s,5s,9s,11s,12.2s,14s,16s,20s,23s,28s,31.5s --sub 1",
+    "render:year": "node ft.mjs render examples/shared-year --sub 4 --crf 16 --out shared-year.mp4"
   },
   "dependencies": {
     "puppeteer-core": "24.0.0"

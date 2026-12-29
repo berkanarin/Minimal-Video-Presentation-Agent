@@ -1,0 +1,13 @@
+{
+  "source": "Kurgusal örnek veri",
+  "hook": ["Bir sayfa açtın.", "Yanında bütün mahalle vardı."],
+  "read": { "line": "Önce birlikte okudun.", "name": "Okuma Programları" },
+  "nights": { "name": "Gece Okumaları", "first": { "value": 1240, "unit": "KATILIMCI" }, "second": { "value": 8600, "unit": "SAAT" } },
+  "writers": { "name": "Genç Yazarlar", "value": 72, "unit": "KİTAP" },
+  "share": { "line": "Sonra bildiğini paylaştın.", "name": "Gönüllü Atölyeleri" },
+  "hands": {
+    "name": "Atölyelerde", "value": 3640, "unit": "SAAT",
+    "parts": [["Masal", 420], ["Seramik", 380], ["Kodlama", 510], ["Satranç", 260], ["Resim", 340], ["Müzik", 450], ["Dikiş", 290], ["Fotoğraf", 310], ["Bahçe", 330], ["Çeviri", 350]]
+  },
+  "close": { "line": "Her sayfa bir iz bıraktı.", "question": "Yeni sayfanda ne var?", "mark": "Mahalle Kütüphanesi" }
+}

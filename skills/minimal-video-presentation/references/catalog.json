@@ -298,7 +298,7 @@
       "read": "Son değer birimiyle tam ve sabit görünür",
       "exit": "Ara değerler solar, sonuç son karede kalır",
       "risk": "Sayım animasyonundaki ara değerler gözlem değildir",
-      "variants": "Sayım yerine doğrudan kesin değer",
+      "variants": "Adların sayıya girip onu büyütmesi, aynı konunun iki ölçüsünün sırayla gelmesi, sayım yerine doğrudan kesin değer",
       "status": "design-recipe",
       "reference": "references/recipes/counter-accent-copy.md"
     },
@@ -465,9 +465,9 @@
       "dataFit": "Gerçek toplam veya açıkça kurgusal ölçüm",
       "entry": "Aynı kimlikli noktalar sayı siluetine yerleşir",
       "read": "Kesin sayı ayrıca düz yazıyla da görünür",
-      "exit": "Noktalar başka semantik düzene taşınır",
+      "exit": "Düz rakam yerinde kalır; noktalar ondan ayrılıp konunun simgesini kurar",
       "risk": "Siluetteki nokta adedi ile toplam eşleşmiyorsa açıklama zorunlu",
-      "variants": "Nokta yerine çizgisel rakam desteği",
+      "variants": "Önce sayı sonra şekil, noktaların soldan sağa sırayla ayrılması, çizgisel rakam desteği",
       "status": "design-recipe",
       "reference": "references/recipes/dot-numeral.md"
     },
@@ -714,7 +714,7 @@
       "read": "Her sahnede şeklin bir parçası olur, metne girmez",
       "exit": "Sahne değişirken kesilmeden sonraki şekle uçar",
       "risk": "Yolun ucunda ışınlanma; uçta geri dönmeli",
-      "variants": "Saat ibresinin ucu, dalganın tepesi, halkanın gezgini",
+      "variants": "Saat ibresinin ucu, dalganın tepesi, halkanın gezgini; zirvede noktanın büyüyüp yeni zemin olması (`dive`)",
       "status": "design-recipe",
       "reference": "references/recipes/guide-dot-continuity.md"
     },
@@ -1468,7 +1468,7 @@
       "read": "Her noktanın birimi açıklanır",
       "exit": "Sıra açılıp başka düzene yerleşir",
       "risk": "Kopyalanan noktalarda gerçek sayı korunmalı",
-      "variants": "Satırdan sütuna, iki gruba açılma",
+      "variants": "Açılış kancası: tek nokta ve kısa bir cümle, ardından çevresindeki kalabalık; satırdan sütuna, iki gruba açılma",
       "status": "design-recipe",
       "reference": "references/recipes/single-to-sequence.md"
     },
@@ -1622,9 +1622,9 @@
       "dataFit": "Bütün parçaların tek sonuç veya logo olduğu kapanış",
       "entry": "Alanın her yerindeki noktalar farklı anlarda kalkar",
       "read": "Eğik bir halka gibi bir tur döner",
-      "exit": "Soldan sağa işaretin veya toplam sayının içine yerleşir",
-      "risk": "Logoyu bozma: noktalar yerleşince özgün dosyayı göster",
-      "variants": "Toplam sayı, tek sözcük, logo",
+      "exit": "Soldan sağa sözcüğün veya toplam sayının içine yerleşir; logoda ise ortada toplanıp bütün logonun çevresine açılır",
+      "risk": "Logoyu noktalardan veya parça parça kurma; özgün dosya tek seferde, bütün olarak gelir",
+      "variants": "Toplam sayı, tek sözcük, bütün gelen logonun çevresinde açılan alan",
       "status": "design-recipe",
       "reference": "references/recipes/swarm-to-mark.md"
     },
@@ -1649,8 +1649,8 @@
       "entry": "Bir sonuç cümlesi ve tek veri işareti dengeli yerleşir",
       "read": "Sonuç, birim ve kaynak uzun süre birlikte sabit kalır",
       "exit": "Sabit son kare veya yavaşça beyaza solma",
-      "risk": "Özeti yeni kanıtsız iddiayla değiştirme",
-      "variants": "Büyük sayı ve küçük cümle, iki satır ağır hafif",
+      "risk": "Özeti yeni kanıtsız iddiayla değiştirme; eksiklik bildiren sözcüklerle bitirme",
+      "variants": "Büyük sayı ve küçük cümle, iki satır ağır hafif, kelime kelime gelen cümle ve o ekrandayken eklenen tek soru",
       "status": "design-recipe",
       "reference": "references/recipes/takeaway-lockup.md"
     },

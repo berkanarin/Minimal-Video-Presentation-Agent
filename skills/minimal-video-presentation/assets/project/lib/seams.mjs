@@ -44,7 +44,7 @@ export function pairActors(from,to,order=p=>byColumns(p)){
 export function handoffRadius(ra,rb,k,na,nb){
  k=clamp(k);if(k===0)return ra;if(k===1)return rb;
  const shared=Math.sqrt(mix(na*ra*ra,nb*rb*rb,k)/Math.max(na,nb));
- return k<.2?mix(ra,shared,ease(k/.2)):k>.8?mix(shared,rb,ease((k-.8)/.2)):shared;
+ return Math.max(0,k<.2?mix(ra,shared,ease(k/.2)):k>.8?mix(shared,rb,ease((k-.8)/.2)):shared);
 }
 
 /** Ten ways to travel from a to b. Every route starts exactly at a (k=0) and ends exactly at b (k=1).
@@ -134,3 +134,11 @@ export function swarm(a,b,k1,k2,t,{seed=[.5,0,.5],center:[cx,cy]=[960,540],radiu
  const x=mix(a[0],cx+r*Math.cos(q),k1),y=mix(a[1],cy+r*tilt*Math.sin(q),k1);
  return{x:mix(x,b[0],k2),y:mix(y,b[1],k2),depth:Math.sin(q)*k1*(1-k2)};
 }
+/** Radius of a circle at `center` that reaches every corner of the frame. @param {Point} center @param {number} [width] @param {number} [height] */
+export const coverRadius=([x,y],width=1920,height=1080)=>Math.hypot(Math.max(x,width-x),Math.max(y,height-y))+2;
+/**
+ * The guide dot becomes the next ground: radius r at k=0, the whole frame at k=1. Run k from 1 to 0 to return.
+ * Growth is exponential, so the approach feels steady instead of rushing at the end.
+ * @param {number} k linear progress 0..1 @param {number} r radius of the guide dot @param {number} cover from coverRadius
+ */
+export function dive(k,r,cover){if(!(r>0&&cover>=r))throw Error('dive needs a visible dot and a larger cover radius');k=clamp(k);return k===0?r:k===1?cover:r*Math.pow(cover/r,ease(k));}

@@ -15,16 +15,16 @@ Veri, [Stanford AI Index 2025](https://hai.stanford.edu/ai-index/2025-ai-index-r
 | Parça | İşlevi |
 | --- | --- |
 | **142 sahne reçetesi** | Anlatım amacı, veri uygunluğu, giriş–okuma–çıkış koreografisi, varyasyonlar ve tasarım riskleri |
-| **Yönetmenlik katmanı** | Üç konseptin değerlendirilmesi, seçilen görsel fikir, enerji akışı, görüntü–metin sırası ve açılışa cevap veren kapanış |
+| **Yönetmenlik katmanı** | Konunun izleyici için yorumlanması, merak uyandıran açılış, zirve ve olumlu kapanış; üç konseptin değerlendirilmesi, seçilen görsel fikir, enerji akışı, görüntü–metin sırası ve açılışa cevap veren kapanış |
 | **Devamlılık ve ortak zamanlama** | Aynı nesnenin pozunu taşıyan geçişler, konum/hız kontrolü ve hareketten hesaplanan ses anları |
-| **Kesintisiz geçiş motoru** | Bir sahnenin noktalarını sonraki sahneye taşıyan 10 yol, farklı sayılar arasında mürekkebi koruyan devir, birçok yerden yanan alan ve kalabalıktan işarete kapanış |
+| **Kesintisiz geçiş motoru** | Bir sahnenin noktalarını sonraki sahneye taşıyan 10 yol, farklı sayılar arasında mürekkebi koruyan devir, öncü noktanın içine dalarak zemin değiştirme, birçok yerden yanan alan ve kalabalıktan sonuca kapanış |
 | **Hareket mühendisliği** | Zamanla deterministik animasyon, kimliği koruyan morph, esnek bölünme, temas, alanı koruyan birleşme, kamera ve çizgi davranışları |
-| **Counter ve tepki dili** | İlk ana sayı girişinde counter, geometriyle ortak değer, kuvvete tepki veren tipografi ve veriye göre değişen hareket evreleri |
+| **Counter ve tepki dili** | İlk ana sayı girişinde counter, parçalarının adlarıyla büyüyen toplam, geometriyle ortak değer, kuvvete tepki veren tipografi ve veriye göre değişen hareket evreleri |
 | **Veri sözleşmesi** | Birim, toplam, payda, gerçek ilişki, eksik veri ve yanıltıcı görselleştirmeler için kontroller |
 | **Çalışan başlangıç projesi** | ft-motion CLI/runtime, yerel Geist fontları, JSON verisi, hareketli tipografi, nokta grupları, karşılaştırma ve kapanış |
-| **Üretim araçları** | Proje oluşturma, reçete arama, veri doğrulama, önizleme, kare alma, MP4 render ve isteğe bağlı ses |
+| **Üretim araçları** | Proje oluşturma, reçete arama, veri doğrulama, önizleme, kare alma, paralel MP4 render, 720p telefon kopyası, müziği vuruşu bozmadan film süresine oturtma ve isteğe bağlı ses |
 
-**142 reçete bir tasarım ve uygulama havuzudur.** Her biri hazır çalıştırılabilir video şablonu değildir. Agent, brief için reçeteyi seçer, sahneyi kodlar ve gerçek render üzerinden değerlendirir. Paket; 20 saniyelik başlangıç, 27 saniyelik Kesintisiz Akış, 32 saniyelik İkinci Hayat ve 33 saniyelik Ölçek Değişti örneklerini içerir. Veri, treatment, hareket, ses ve kontrol kodları düzenlenebilir.
+**142 reçete bir tasarım ve uygulama havuzudur.** Her biri hazır çalıştırılabilir video şablonu değildir. Agent, brief için reçeteyi seçer, sahneyi kodlar ve gerçek render üzerinden değerlendirir. Paket; 20 saniyelik başlangıç, 27 saniyelik Kesintisiz Akış, 32 saniyelik Bir Sayfa Açtın, 32 saniyelik İkinci Hayat ve 33 saniyelik Ölçek Değişti örneklerini içerir. Veri, treatment, hareket, ses ve kontrol kodları düzenlenebilir.
 
 ## Nasıl çalışır?
 
@@ -66,6 +66,19 @@ cp -R skills/minimal-video-presentation ~/.codex/skills/
 ```
 
 Skill'i yükleyen yeni bir oturumda `$minimal-video-presentation` ile çağır. Başka bir agent ortamında klasörün tamamını o ortamın `SKILL.md` destekleyen skills dizinine yerleştir; dosya yolları skill klasörüne görelidir. Doğrulanan yerel üretim ortamı Windows, Node.js 22, pnpm ve Chrome'dur; diğer platformlar için tarayıcı yolları desteklenir, ayrıca platform testi yapılmalıdır.
+
+## Baştan sona yönetilmiş örnek
+
+![Bir sayfa açtın: tek nokta, çevresinde beliren kalabalık, dolan ay, sayıdan çıkan kitaplar, adlarla büyüyen toplam ve bütün gelen işaret](media/shared-year.gif)
+
+*Bir mahalle kütüphanesinin yılı: 32 saniye, kurgusal veri. Film izleyiciye seslenir, merakla açılır, ortadan hemen sonra zirve yapar ve açılıştaki söze dönerek kapanır. [Sesli MP4](media/shared-year.mp4) ve [treatment](skills/minimal-video-presentation/assets/project/examples/shared-year/treatment.md).*
+
+```sh
+pnpm build:year
+pnpm sound:year
+pnpm review:year
+pnpm render:year
+```
 
 ## Agent'a örnek istek
 
@@ -110,7 +123,7 @@ pnpm sound
 pnpm render
 ```
 
-`pnpm sound` isteğe bağlıdır. Video, `examples/presentation/out/dots-and-lines.mp4` yoluna yazılır. Kaynak dosyaları, fontlar ve motor üretilen proje klasöründedir; depo kurulumuna bağlı değildir. Proje oluşturucu mevcut klasörün üzerine yazmaz.
+`pnpm sound` isteğe bağlıdır. Render birkaç tarayıcıyı aynı anda çalıştırır (`--jobs N` ile değişir). Video ve telefon kopyası, `examples/presentation/out/dots-and-lines.mp4` ve `dots-and-lines-phone.mp4` yollarına yazılır. Kaynak dosyaları, fontlar ve motor üretilen proje klasöründedir; depo kurulumuna bağlı değildir. Proje oluşturucu mevcut klasörün üzerine yazmaz.
 
 Başlangıç örneği **2–6 kategori, negatif olmayan tam sayılar ve toplam 1–600 öğeyi** destekler. İlk iki görünümde bir nokta bir öğedir. Sonraki grafikte bir uç noktası bir kategoriyi temsil eder ve kesin değer etiketlenir. Büyük gruplar okunaklı bir nokta matrisine geçer. Kesirler, negatifler, zaman serileri veya daha büyük veriler için agent model ve sahneyi birlikte uyarlamalıdır; sessiz yuvarlama yapılmaz.
 
@@ -236,6 +249,8 @@ pnpm --dir skills/minimal-video-presentation/assets/project build:ai
 pnpm --dir skills/minimal-video-presentation/assets/project review:ai
 pnpm --dir skills/minimal-video-presentation/assets/project build:take
 pnpm --dir skills/minimal-video-presentation/assets/project review:take
+pnpm --dir skills/minimal-video-presentation/assets/project build:year
+pnpm --dir skills/minimal-video-presentation/assets/project review:year
 ```
 
 Depo kontrolü reçete kimliklerini, dosya bağlantılarını ve JavaScript sözdizimini doğrular. Tip kontrolü veri doğrulayıcılarını, counter yardımcısını ve AI hareket modüllerini kapsar. Counter testleri işaretli değerleri, kesirleri, artış/azalışı, uç değerleri ve geçersiz girdileri içerir. AI incelemesi alan–counter ve çizgi–oran ilişkilerini, 34 karede metin sınırlarını ve 12 geri-ileri aramayı kontrol eder. Tarayıcı smoke testi altı başlangıç veri kümesinde sınır durumlarını, kare sırasından bağımsızlığı ve konumların kadrajda kalmasını denetler; inceleme için 24 kare üretir. Görsel kalite ayrıca bu karelerde ve oynatılan videoda değerlendirilmelidir.

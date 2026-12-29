@@ -12,7 +12,7 @@
 
 **Uygulama:** `examples/continuous-take/motion.js` içindeki `guide` tek konum işlevidir; her şekil kendi `guide(u)` değerini verir; ayrıntılar [geçiş rehberinde](../seam-choreography.md).
 
-**Çeşitlendirme:** Saat ibresinin ucu, dalganın tepesi, halkanın gezgini. Komşu iki geçişte aynı yolu kullanma.
+**Çeşitlendirme:** Saat ibresinin ucu, dalganın tepesi, halkanın gezgini; zirvede noktanın büyüyüp yeni zemin olması (`dive`). Komşu iki geçişte aynı yolu kullanma.
 
 **Kaçın:** Yolun ucunda ışınlanma; uçta geri dönmeli.
 
